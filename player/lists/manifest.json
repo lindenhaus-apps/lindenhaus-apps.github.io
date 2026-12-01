@@ -1,17 +1,17 @@
 {
- "built": "2026-11-30T15:23:16Z",
+ "built": "2026-12-01T22:00:59Z",
  "files": {
   "catnip.json": {
    "bytes": 249,
    "sha256": "3f9248bdda402e7cd6f34fde1f2b4294eccec7fdb4250cb65ded204b32ecf2ae"
   },
   "classics.json": {
-   "bytes": 89208,
-   "sha256": "0b82b056fb0c27dfb7176e2c9a8674cd94fc0dc2e8f1abbab998a71ca4233b74"
+   "bytes": 90575,
+   "sha256": "8ea196e26712e00ba71d45eb2303bf1d9e4fe59819980cb9ad1cde557e017859"
   },
   "cream.bin": {
-   "bytes": 427893,
-   "sha256": "19bb14f3c0e83de68d26ddae1f99018853df933a061459d5e5ffc8c375160f7a"
+   "bytes": 459644,
+   "sha256": "04829054c4363d26356fdcaf05608588fb5e795ad7886a038a1ea7ee441f76ce"
   },
   "freefilms.json": {
    "bytes": 417309,
@@ -19,7 +19,7 @@
   },
   "freetv.json": {
    "bytes": 37243,
-   "sha256": "38a0c364f00c688b60e7f5d153050fc26e678191c2357f8a0059e54dc3fde6f1"
+   "sha256": "bb20ff2cecf95964baf5658c7f19550f80cec985a7ab1474d1c6538964327a2c"
   },
   "services.json": {
    "bytes": 44049,
