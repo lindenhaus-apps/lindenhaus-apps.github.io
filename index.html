@@ -3,25 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lindenhaus Apps</title>
-<meta name="description" content="Lindenhaus Player – a fast TV and video player for Android.">
+<title>Lindenhaus Player</title>
+<meta name="description" content="Lindenhaus Player – an IPTV player for your own subscription on Android, Android TV, iPhone, iPad, Mac and Windows. Ships without any channels, playlists or sources.">
 <style>
-  :root { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #2FB6A3; }
-  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4F1EA; --surface: #FFFFFF; --text: #1B2127; --dim: #5B6670; --accent: #138A7A; } }
+  :root { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #2FB6A3; --line: #262D36; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4F1EA; --surface: #FFFFFF; --text: #1B2127; --dim: #5B6670; --accent: #138A7A; --line: #E3DED3; } }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
   body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; padding: 40px 16px; }
-  main { max-width: 520px; width: 100%; background: var(--surface); border-radius: 22px; padding: 28px 22px; text-align: center; }
-  h1 { font-size: 1.5rem; margin: 8px 0 6px; } p { color: var(--dim); margin: 6px 0; }
+  main { max-width: 560px; width: 100%; background: var(--surface); border-radius: 22px; padding: 28px 22px; text-align: center; box-sizing: border-box; }
+  h1 { font-size: 1.6rem; margin: 8px 0 6px; }
+  p { color: var(--dim); margin: 6px 0; }
+  ul { list-style: none; padding: 0; margin: 14px 0; color: var(--dim); text-align: left; display: inline-block; }
+  li { margin: 4px 0; padding-left: 1.2em; text-indent: -1.2em; }
+  li::before { content: "– "; color: var(--accent); }
   a { color: var(--accent); }
+  .stores { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 20px 0 10px; }
+  .stores a { display: inline-flex; align-items: center; justify-content: center; height: 52px; text-decoration: none; }
+  .stores img { height: 52px; width: auto; display: block; }
+  .stores a.gp img { height: 76px; margin: -12px -10px; }   /* Google's badge carries its own empty border */
+  .stores .txt { height: 44px; padding: 0 18px; border-radius: 22px; background: #000; color: #fff; font-weight: 600; border: 1px solid var(--line); }
+  .small { font-size: 0.9rem; }
 </style>
+<script>
+  // a badge picture that does not load becomes the store's name in a black pill – the link always works
+  function fallback(img, name) {
+    var a = img.parentNode; a.removeChild(img); a.className += " txt"; a.textContent = name;
+  }
+</script>
 </head>
 <body>
 <main>
   <h1>Lindenhaus Player</h1>
-  <p>A fast TV and video player for Android phones, foldables, tablets, TV boxes and Chromebooks.</p>
+  <p>An IPTV player for your own subscription (Xtream Codes or M3U playlist).</p>
+  <ul>
+    <li>Android phones, foldables and tablets, Android TV and Google TV, iPhone, iPad, Mac (Apple chip) and Windows</li>
+    <li>Live TV with programme guide and catch-up, films and series with posters, episode lists and continue watching</li>
+    <li>A seat for each person in the house, kids' seats behind a PIN</li>
+    <li>Favourites and progress kept in step across your devices through your own Google Drive – no servers of ours</li>
+  </ul>
+  <p><strong>Ships without any channels, playlists or sources</strong> – you sign in with the subscription you already have.</p>
   <p>No account with us, no tracking, nothing sent to us.</p>
-  <p><a href="https://play.google.com/store/apps/details?id=de.lindenhausapps.player">Google Play</a></p>
-  <p><a href="player/privacy.html">Privacy policy</a> · <a href="player/privacy.html#de">Datenschutz</a></p>
+  <div class="stores">
+    <a class="gp" href="https://play.google.com/store/apps/details?id=de.lindenhausapps.player" rel="noopener" aria-label="Get it on Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" referrerpolicy="no-referrer" onerror="fallback(this,'Google Play')"></a>
+    <a class="as" href="https://apps.apple.com/app/id6832089602" rel="noopener" aria-label="Download on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" referrerpolicy="no-referrer" onerror="fallback(this,'App Store')"></a>
+    <a class="ms" href="https://apps.microsoft.com/detail/9PH2S6RFM0ZL" rel="noopener" aria-label="Get it from Microsoft"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" referrerpolicy="no-referrer" onerror="fallback(this,'Microsoft Store')"></a>
+  </div>
+  <p class="small"><a href="https://play.google.com/store/apps/details?id=de.lindenhausapps.player">Google Play</a> · <a href="https://apps.apple.com/app/id6832089602">App Store</a> · <a href="https://apps.microsoft.com/detail/9PH2S6RFM0ZL">Microsoft Store</a></p>
+  <p class="small"><a href="player/privacy.html">Privacy policy</a> · <a href="player/privacy.html#de">Datenschutz</a></p>
 </main>
 </body>
 </html>
