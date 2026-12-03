@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080A">
+<title>Invitation · Lindenhaus Family</title>
+<meta name="description" content="An invitation into a family on Lindenhaus Family.">
+<!--
+  Static landing page for Lindenhaus Family's e-mail invitations (the app's logic/Invite.kt). No server logic, no cookies, no
+  trackers, no external fonts. The invitation sits in the part of the address after "#", which browsers never send to any server;
+  it is read right here in the browser. It carries the family (names, roles, homes, whose child) – never a password or a key.
+  Android: one button opens the app – or Google Play, which hands the invitation to the app after the install (install referrer).
+  iPhone: get the app, then tap the button again. Loaded from elsewhere: the official store badge (Google) – without a referrer.
+-->
+<style>
+  :root {
+    --bg: #07080A; --glass: rgba(255,255,255,.055); --edge: rgba(255,255,255,.12); --text: #F4F1E8; --dim: #A9A39A;
+    --red: #E5432D; --gold: #C9A35B; --cream: #FFF1D2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 16px/1.5 Jost, Futura, "Century Gothic", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; display: flex; justify-content: center; padding: 18px 16px 36px;
+    background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(229,131,45,.16), transparent 70%), var(--bg);
+  }
+  main { width: 100%; max-width: 460px; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 16px; }
+  .brand svg { width: 46px; height: 46px; }
+  .brand b { font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cream); font-weight: 600; }
+  .brand small { display: block; color: var(--dim); font-size: .72rem; letter-spacing: .04em; text-transform: none; font-weight: 400; }
+  .card { background: var(--glass); border: 1px solid var(--edge); border-radius: 22px; padding: 20px 18px 18px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 2px 0 6px; text-align: center; font-weight: 500; }
+  .lead { text-align: center; color: var(--cream); margin: 0 0 12px; }
+  .faces { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 2px; padding: 0; list-style: none; }
+  .faces li { border: 1px solid var(--edge); background: var(--glass); border-radius: 999px; padding: 5px 12px; font-size: .9rem; color: var(--dim); }
+  .faces li.me { border-color: var(--red); color: var(--text); }
+  .homes { text-align: center; color: var(--dim); font-size: .85rem; margin: 8px 0 0; }
+  .empty { text-align: center; color: var(--dim); }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; background: var(--glass); border: 1px solid var(--edge); border-radius: 14px; padding: 11px 12px; font-size: .93rem; }
+  .steps li::before { content: counter(s); flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+  .actions { display: grid; gap: 12px; margin-top: 18px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 14px 18px; color: #fff; background: var(--red); box-shadow: 0 6px 20px rgba(229,67,45,.35); }
+  .btn.quiet { background: transparent; border: 1px solid var(--edge); box-shadow: none; color: var(--text); }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+  .stores a { display: inline-flex; align-items: center; justify-content: center; height: 54px; }
+  .stores img { height: 80px; width: auto; display: block; margin: -13px -10px; }
+  .stores .txt { height: 54px; padding: 0 18px; border-radius: 12px; background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; }
+  .pill { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; border: 1px dashed var(--edge); color: var(--dim); font-size: .88rem; }
+  .hint { color: var(--dim); font-size: .85rem; text-align: center; margin: 12px 4px 0; }
+  .hint a { color: var(--cream); }
+  footer { color: var(--dim); font-size: .76rem; text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <!-- our own box cat in its medallion (dark enamel, gold ring) -->
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><radialGradient id="en" cx="24" cy="18" r="31" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A1E14"/><stop offset="1" stop-color="#0D0907"/></radialGradient></defs>
+      <circle cx="24" cy="24" r="23" fill="url(#en)"/><circle cx="24" cy="24" r="23" fill="none" stroke="#C9A35B" stroke-width="1.2"/>
+      <path d="M15.6 24 V15.6 L20 18.6 Q24 17.4 28 18.6 L32.4 15.6 V24" fill="none" stroke="#FFF1D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20.8" cy="21.6" r="1.25" fill="#FFF1D2"/><circle cx="27.2" cy="21.6" r="1.25" fill="#FFF1D2"/>
+      <path d="M12 24 H36 V36.5 A2.5 2.5 0 0 1 33.5 39 H14.5 A2.5 2.5 0 0 1 12 36.5 Z M12 24 L8 20.6 M36 24 L40 20.6" fill="none" stroke="#FFF1D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 35.2 C19 31.6 19.5 27.6 22 27.4 C23.2 27.3 23.8 28.1 24 28.7 C24.2 28.1 24.8 27.3 26 27.4 C28.5 27.6 29 31.6 24 35.2 Z" fill="#E5432D"/>
+    </svg>
+    <div><b>Lindenhaus Family</b><small id="tagline"></small></div>
+  </div>
+
+  <div class="card" id="card"><div id="content"><p class="empty">…</p></div></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="actions" id="actions"></div>
+  <p class="hint" id="hint"></p>
+  <footer id="footer"></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var PKG = "de.lindenhausapps.family";
+  var APPLE = "";                                   // the App Store page – once the app is public (TestFlight until then)
+  var TEST = "https://play.google.com/apps/internaltest/4701742955693910668";
+  var de = (navigator.language || "en").toLowerCase().indexOf("de") === 0;
+  if (de) document.documentElement.lang = "de";
+  var T = de ? {
+    tagline: "Der Tag eurer Familie – auf allen euren Geräten",
+    hi: "Hallo {0}!", invited: "{0} hat dich in die Familie geholt.",
+    homes: "Haushalte: {0}",
+    open: "In Lindenhaus Family öffnen", openIos: "2 · In der App öffnen",
+    sA1: "Tippe auf „In Lindenhaus Family öffnen“. Ist die App noch nicht da, öffnet sich Google Play – nach dem Installieren richtet sie sich von selbst ein.",
+    sA2: "Die App fragt nur noch nach ihren Erlaubnissen. Fertig.",
+    sI1: "Lade Lindenhaus Family auf dein iPhone.",
+    sI2: "Komm hierher zurück und tippe auf „In der App öffnen“ – sie richtet sich von selbst ein.",
+    sD1: "Öffne diese E-Mail auf deinem Handy und tippe dort auf den Link.",
+    googleTxt: "Jetzt bei Google Play", appleSoon: "App Store – bald · Testphase über TestFlight",
+    test: "Testphase: Zeigt Google Play die App nicht, zuerst <a href=\"{0}\" rel=\"noopener\">hier Tester werden</a>.",
+    broken: "Diese Einladung ist unvollständig. Öffne den Link direkt aus der E-Mail – oder lass sie dir noch einmal schicken.",
+    old: "Diese Einladung ist abgelaufen. Bitte {0} um eine neue – das geht mit einem Tipp in der App.",
+    someone: "jemand aus deiner Familie",
+    footer: "Diese Seite speichert nichts und sendet nichts: Die Einladung steht hinter dem „#“ der Adresse und bleibt in deinem Browser. Sie enthält die Familie – nie ein Passwort oder einen Schlüssel. Das Store-Zeichen kommt von Google."
+  } : {
+    tagline: "Your family's day – on all your devices",
+    hi: "Hi {0}!", invited: "{0} brought you into the family.",
+    homes: "Homes: {0}",
+    open: "Open in Lindenhaus Family", openIos: "2 · Open in the app",
+    sA1: "Tap “Open in Lindenhaus Family”. If the app is not there yet, Google Play opens – after the install it sets itself up.",
+    sA2: "The app only asks for its permissions. Done.",
+    sI1: "Get Lindenhaus Family on your iPhone.",
+    sI2: "Come back here and tap “Open in the app” – it sets itself up.",
+    sD1: "Open this e-mail on your phone and tap the link there.",
+    googleTxt: "Get it on Google Play", appleSoon: "App Store – soon · test phase via TestFlight",
+    test: "Test phase: if Google Play does not show the app, first <a href=\"{0}\" rel=\"noopener\">become a tester here</a>.",
+    broken: "This invitation is incomplete. Open the link straight from the e-mail – or ask for it to be sent again.",
+    old: "This invitation has run out. Ask {0} for a new one – it is one tap in the app.",
+    someone: "someone of your family",
+    footer: "This page stores nothing and sends nothing: the invitation stands after the “#” of the address and stays in your browser. It carries the family – never a password or a key. The store badge comes from Google."
+  };
+  function f(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+
+  $("tagline").textContent = T.tagline;
+  $("footer").textContent = T.footer;
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+
+  // "#i=<base64url of the invitation's JSON>" (logic/Invite.kt › encode)
+  var m = /(?:^#|&)i=([A-Za-z0-9_-]{8,12000})/.exec(location.hash || "");
+  var code = m ? m[1] : "";
+
+  function decode(c) {
+    var b64 = c.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var o = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    if (!o || o.v !== 1 || !Array.isArray(o.p)) throw new Error("bad");
+    return o;
+  }
+  // today as the app counts it: days since 1 Jan 1970 of the local date
+  function today() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function playUrl() { return "https://play.google.com/store/apps/details?id=" + PKG + (code ? "&referrer=" + encodeURIComponent("i=" + code) : ""); }
+  function name(o, id) { for (var i = 0; i < o.p.length; i++) if (o.p[i].i === id) return String(o.p[i].n || "").slice(0, 40); return ""; }
+
+  function actions(ok) {
+    var acts = $("actions"), steps = $("steps");
+    if (ok && android) {
+      var a = el("a", "btn", T.open);
+      a.href = "intent://join?i=" + code + "#Intent;scheme=lindenhausfamily;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(playUrl()) + ";end";
+      acts.appendChild(a);
+      [T.sA1, T.sA2].forEach(function (t) { steps.appendChild(el("li", null, t)); });
+    } else if (ok && ios) {
+      [T.sI1, T.sI2].forEach(function (t) { steps.appendChild(el("li", null, t)); });
+    } else if (ok) {
+      steps.appendChild(el("li", null, T.sD1));
+    }
+    var stores = el("div", "stores");
+    var g = el("a"); g.href = playUrl(); g.rel = "noopener"; g.setAttribute("aria-label", T.googleTxt);
+    var img = el("img"); img.alt = T.googleTxt; img.referrerPolicy = "no-referrer";
+    img.src = "https://play.google.com/intl/en_us/badges/static/images/badges/" + (de ? "de" : "en") + "_badge_web_generic.png";
+    img.onerror = function () { var t = el("a", "txt", T.googleTxt); t.href = playUrl(); t.rel = "noopener"; g.replaceWith(t); };
+    g.appendChild(img);
+    var apple = APPLE ? (function () { var x = el("a", "txt", "App Store"); x.href = APPLE; x.rel = "noopener"; return x; })() : el("span", "pill", T.appleSoon);
+    if (ios) { stores.appendChild(apple); stores.appendChild(g); } else { stores.appendChild(g); stores.appendChild(apple); }
+    acts.appendChild(stores);
+    if (ok && ios) { var b = el("a", "btn", T.openIos); b.href = "lindenhausfamily://join?i=" + code; acts.appendChild(b); }
+    if (!ios) $("hint").innerHTML = f(T.test, esc(TEST));
+  }
+
+  var content = $("content");
+  content.textContent = "";
+  try {
+    if (!code) throw new Error("bad");
+    var o = decode(code);
+    var me = name(o, o.w), by = name(o, o.b) || T.someone;
+    if (typeof o.u === "number" && o.u < today()) {
+      content.appendChild(el("p", "empty", f(T.old, by)));
+      actions(false);
+      return;
+    }
+    content.appendChild(el("h1", null, me ? f(T.hi, me) : f(T.hi, "")));
+    content.appendChild(el("p", "lead", f(T.invited, by)));
+    var ul = el("ul", "faces");
+    o.p.filter(function (p) { return p.x !== 1; }).slice(0, 30).forEach(function (p) {
+      ul.appendChild(el("li", p.i === o.w ? "me" : null, String(p.n || "").slice(0, 30)));
+    });
+    content.appendChild(ul);
+    if (Array.isArray(o.h) && o.h.length > 1) content.appendChild(el("p", "homes", f(T.homes, o.h.map(function (h) { return String(h.n || "").slice(0, 40); }).join(" · "))));
+    actions(true);
+  } catch (e) {
+    content.appendChild(el("p", "empty", T.broken));
+    actions(false);
+  }
+})();
+</script>
+</body>
+</html>
