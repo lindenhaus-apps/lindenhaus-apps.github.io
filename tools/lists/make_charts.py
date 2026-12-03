@@ -22,6 +22,8 @@ import base64, collections, datetime, json, os, sys, time, urllib.parse, urllib.
 LANGS = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "sv", "da", "no", "fi", "tr", "ru", "uk", "ja", "ko", "zh", "ar", "hi",
          "el", "cs", "hu", "ro", "sr", "sq", "he", "id", "th", "vi", "bg", "hr"]
 UA = "LindenhausPlayer-Charts/1.0 (https://lindenhaus-apps.github.io; build script)"
+# The filter's version: a file made by an older rule is made again (2: titles with a colon stay – "Avatar: Fire and Ash")
+RULE = 2
 ASK = 450          # the most-read articles asked of Wikidata (the app looks at its first 320)
 BATCH = 160        # as the app asks: 160 titles per question
 
@@ -58,6 +60,16 @@ def top_urls(lang, day):
     return [f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia.org/mobile-web/{y}/{m}/{d}"]
 
 
+def namespaced(raw):
+    """A namespace page ("Special:Search"), not an article – a title's colon has a space after it ("Dune: Part Two").
+    The same rule as the app (Dashboard.kt, Trends.namespaced) – change both together."""
+    i = raw.find(":")
+    if i < 0:
+        return False
+    ns = raw[:i]
+    return len(ns) < 12 and " " not in ns and raw[i + 1:i + 2] != " "
+
+
 def items_of(doc, lang):
     """A list's entries as the app keeps them (Dashboard.kt read): no namespaces, only this language's Wikipedia."""
     out = []
@@ -69,10 +81,8 @@ def items_of(doc, lang):
         raw = (a.get("article") or "").replace("_", " ")
         if not raw:
             continue
-        if ":" in raw:
-            ns = raw.split(":", 1)[0]
-            if len(ns) < 12 and " " not in ns:
-                continue
+        if namespaced(raw):
+            continue
         project = a.get("project")
         if project is not None and project != f"{lang}.wikipedia":
             continue
@@ -182,7 +192,7 @@ def main(folder):
         day, lists = None, None
         for back in range(1, 8):
             d = day_back(back)
-            if have.get("day") == d and have.get("rows") is not None:
+            if have.get("day") == d and have.get("rows") is not None and have.get("rule") == RULE:
                 day = d
                 break
             try:
@@ -205,7 +215,7 @@ def main(folder):
         if rows is None and have.get("day") == day:
             print(f"{lang}: Wikidata did not answer – kept the file")
             continue
-        doc = {"v": 1, "lang": lang, "day": day, "lists": lists, "weekDay": week_day if week else "", "week": week or [],
+        doc = {"v": 1, "rule": RULE, "lang": lang, "day": day, "lists": lists, "weekDay": week_day if week else "", "week": week or [],
                "asked": asked, "rows": rows,
                "made": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
         raw = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
