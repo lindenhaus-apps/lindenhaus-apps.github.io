@@ -23,7 +23,7 @@ LANGS = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "sv", "da", "no", "fi",
          "el", "cs", "hu", "ro", "sr", "sq", "he", "id", "th", "vi", "bg", "hr"]
 UA = "LindenhausPlayer-Charts/1.0 (https://lindenhaus-apps.github.io; build script)"
 # The filter's version: a file made by an older rule is made again (2: titles with a colon stay – "Avatar: Fire and Ash")
-RULE = 2
+RULE = 3   # 3: the Norwegian Wikipedia's names carry Wikidata's tag "nb", not "no"
 ASK = 450          # the most-read articles asked of Wikidata (the app looks at its first 320)
 BATCH = 160        # as the app asks: 160 titles per question
 
@@ -124,15 +124,21 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
+def wikidata_tag(lang):
+    """The language tag Wikidata gives a Wikipedia's page names (the Norwegian Wikipedia "no" is "nb") – as the app (MediaTrends.tag)."""
+    return "nb" if lang == "no" else lang
+
+
 def rows_for(lang, titles):
     """Wikidata's rows for [titles], exactly as the app asks (None when a question went unanswered)."""
     wiki = f"<https://{lang}.wikipedia.org/>"
     labels = "en" if lang == "en" else f"{lang},en"
+    tag = wikidata_tag(lang)
     rows = []
     for i in range(0, len(titles), BATCH):
         batch = titles[i:i + BATCH]
         q = f"""SELECT ?t ?cls ?seriesLabel ?gl WHERE {{
-  VALUES ?t {{ {" ".join('"' + esc(t) + '"@' + lang for t in batch)} }}
+  VALUES ?t {{ {" ".join('"' + esc(t) + '"@' + tag for t in batch)} }}
   ?a schema:name ?t ; schema:isPartOf {wiki} ; schema:about ?item .
   ?item wdt:P31/wdt:P279? ?cls .
   VALUES ?cls {{ {KINDS} }}
