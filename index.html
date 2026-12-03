@@ -22,6 +22,10 @@
   .stores img { height: 52px; width: auto; display: block; }
   .stores a.gp img { height: 76px; margin: -12px -10px; }   /* Google's badge carries its own empty border */
   .stores .txt { height: 44px; padding: 0 18px; border-radius: 22px; background: #000; color: #fff; font-weight: 600; border: 1px solid var(--line); }
+  /* Apple's badge server does not answer reliably (Dec 2026): the App Store as a plain plate of the same size */
+  .stores a.plate { height: 50px; box-sizing: border-box; padding: 0 18px; border-radius: 9px; background: #000; color: #fff; border: 1px solid #A6A6A6; }
+  .plate span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.01em; }
+  .plate small { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.01em; }
   .small { font-size: 0.9rem; }
 </style>
 <script>
@@ -45,7 +49,7 @@
   <p>No account with us, no tracking, nothing sent to us.</p>
   <div class="stores">
     <a class="gp" href="https://play.google.com/store/apps/details?id=de.lindenhausapps.player" rel="noopener" aria-label="Get it on Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" referrerpolicy="no-referrer" onerror="fallback(this,'Google Play')"></a>
-    <a class="as" href="https://apps.apple.com/app/id6832089602" rel="noopener" aria-label="Download on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" referrerpolicy="no-referrer" onerror="fallback(this,'App Store')"></a>
+    <a class="as plate" href="https://apps.apple.com/app/id6832089602" rel="noopener" aria-label="Download on the App Store"><span><small>Download on the</small>App Store</span></a>
     <a class="ms" href="https://apps.microsoft.com/detail/9PH2S6RFM0ZL" rel="noopener" aria-label="Get it from Microsoft"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" referrerpolicy="no-referrer" onerror="fallback(this,'Microsoft Store')"></a>
   </div>
   <p class="small"><a href="https://play.google.com/store/apps/details?id=de.lindenhausapps.player">Google Play</a> · <a href="https://apps.apple.com/app/id6832089602">App Store</a> · <a href="https://apps.microsoft.com/detail/9PH2S6RFM0ZL">Microsoft Store</a></p>
