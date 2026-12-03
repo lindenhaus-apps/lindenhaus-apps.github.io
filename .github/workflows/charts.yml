@@ -1,0 +1,40 @@
+# 📈 The day's charts for every Lindenhaus Player at once (Nathan, 3 Dec 2026: "die Charts einmal am Tag für alle (statische
+# Datei), mit Rückfall auf den heutigen Weg"). Wikipedia's most-read lists and Wikidata's answers about them, one signed file per
+# language in player/charts/ – asked here once instead of by every device (tools/lists/make_charts.py). Every three hours: a
+# language whose new day is not published yet is simply asked again next time; a quiet run changes nothing. Nothing about anybody
+# comes here. Builds in this public project cost nothing.
+name: Charts
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts
+  cancel-in-progress: false
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: The lists and Wikidata's answers, signed
+        env:
+          LIST_SIGNING_KEY: ${{ secrets.LIST_SIGNING_KEY }}
+        run: |
+          pip install --quiet cryptography
+          python3 tools/lists/make_charts.py player/charts
+      - name: On the shelf
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add player/charts
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Charts for Lindenhaus Player ($(date -u +%F' '%H:%M))"
+          git pull -q --rebase origin main || git pull -q --rebase origin master
+          git push -q
