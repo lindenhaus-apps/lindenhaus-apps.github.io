@@ -24,7 +24,7 @@
 
 <section id="en" lang="en">
   <h1>Privacy policy – Lindenhaus Family</h1>
-  <p class="small">Last updated: 3 December 2026</p>
+  <p class="small">Last updated: 4 December 2026</p>
   <div class="lang"><a href="#en">English</a><a href="#de">Deutsch</a></div>
 
   <h2>Who is responsible</h2>
@@ -36,7 +36,7 @@
   <h2>What stays on your device</h2>
   <ul>
     <li>The family book: the people of your family and their roles, birthdays if you add them, appointments, rides, chores, the shopping list, meals, the pet's care, school tests, announcements, messages and the family diary</li>
-    <li>Each person's own drawer: their medicines and doses, the school's letters and grades they may see – on the devices of that person (and of the people they chose). The Android version from Google Play has no medicines and keeps none.</li>
+    <li>Each person's own drawer: their medicines and doses, the school's letters and grades they may see – on the devices of that person (and of the people they chose). In the Android version from Google Play this is called routines – reminders with amounts and supplies in neutral words.</li>
     <li>School access (if you connect your school's timetable system): the access the school gave you, sealed on the device – never sent to us</li>
     <li>Your settings and who uses this device</li>
     <li>Files you open with the app yourself, such as a school's exam calendar – read on the device and kept in the family book</li>
@@ -69,6 +69,7 @@
     <li><strong>lindenhaus-apps.github.io</strong> (GitHub Pages): this page and other public help pages.</li>
     <li><strong>Your school's timetable system</strong> (only if you connect it): the app asks your school's own server for the timetable, changes, exams, letters and – behind a PIN – grades, with the access your school gave you. Your school is responsible for that data.</li>
     <li><strong>Your school's website</strong> (only if you pick your school): its public news feed. To find the school, the app can search OpenStreetMap's directory (Nominatim) when you press the search button – it sees the words you search for.</li>
+    <li><strong>Open Food Facts, Open Beauty Facts and Open Products Facts</strong> (only when you scan a pack): the app asks these free, open product databases what the scanned number is called. They receive the product number – nothing about you, whom it is for or when it is taken. The camera picture stays in the scanner; the expiry date from the pack's code is read on your device.</li>
     <li><strong>Boop – our messenger</strong> (on Cloudflare Workers) with <strong>Firebase Cloud Messaging</strong> (Google) and <strong>Apple's push service</strong>: when something changes on one of your family's devices, Boop tells the others to wake up. It receives the devices' push addresses, the kind of message, a random mark of your family and a note sealed with your family's own key (ChaCha20 and HMAC-SHA256), which it cannot open. It passes this on to Google's or Apple's push service and keeps nothing – no database, no log of who wrote to whom. Push addresses are stored only in your family book. To deliver, Google's and Apple's push services keep each device's push address with a random installation number (Firebase installation ID) while the app is installed – never the content of a note.</li>
   </ul>
   <p>Like any website, these services see your device's IP address and usual technical data. The app sends them no identifier of its own beyond what is listed here.</p>
@@ -96,7 +97,7 @@
 
 <section id="de" lang="de">
   <h1>Datenschutzerklärung – Lindenhaus Family</h1>
-  <p class="small">Stand: 3. Dezember 2026</p>
+  <p class="small">Stand: 4. Dezember 2026</p>
   <div class="lang"><a href="#en">English</a><a href="#de">Deutsch</a></div>
 
   <h2>Verantwortlich</h2>
@@ -108,7 +109,7 @@
   <h2>Was auf deinem Gerät bleibt</h2>
   <ul>
     <li>Das Familienbuch: die Menschen eurer Familie und ihre Rollen, Geburtstage, wenn ihr sie eintragt, Termine, Fahrten, Hausdienste, die Einkaufsliste, Essen, die Pflege des Haustiers, Klassenarbeiten, Ansagen, Nachrichten und das Familien-Tagebuch</li>
-    <li>Die eigene Schublade jedes Menschen: seine Medikamente und Einnahmen, die Briefe der Schule und Noten, die er sehen darf – auf den Geräten dieses Menschen (und derer, die er gewählt hat). Die Android-Version aus Google Play hat keine Medikamente und bewahrt keine auf.</li>
+    <li>Die eigene Schublade jedes Menschen: seine Medikamente und Einnahmen, die Briefe der Schule und Noten, die er sehen darf – auf den Geräten dieses Menschen (und derer, die er gewählt hat). In der Android-Version aus Google Play heißt das Routinen – Erinnerungen mit Mengen und Vorrat, in neutralen Worten.</li>
     <li>Schulzugang (wenn ihr das Stundenplan-System eurer Schule verbindet): der Zugang, den euch die Schule gegeben hat, auf dem Gerät versiegelt – nie an uns geschickt</li>
     <li>Deine Einstellungen und wer dieses Gerät benutzt</li>
     <li>Dateien, die du selbst mit der App öffnest, etwa den Prüfungskalender der Schule – auf dem Gerät gelesen und im Familienbuch abgelegt</li>
@@ -141,6 +142,7 @@
     <li><strong>lindenhaus-apps.github.io</strong> (GitHub Pages): diese Seite und andere öffentliche Hilfeseiten.</li>
     <li><strong>Das Stundenplan-System eurer Schule</strong> (nur, wenn ihr es verbindet): die App fragt den eigenen Server eurer Schule nach Stundenplan, Vertretungen, Arbeiten, Briefen und – hinter einer PIN – Noten, mit dem Zugang, den euch die Schule gegeben hat. Für diese Daten ist eure Schule verantwortlich.</li>
     <li><strong>Die Webseite eurer Schule</strong> (nur, wenn ihr eure Schule wählt): ihr öffentlicher Nachrichten-Feed. Um die Schule zu finden, kann die App im Verzeichnis von OpenStreetMap (Nominatim) suchen, wenn du auf Suchen tippst – es sieht die Wörter, nach denen du suchst.</li>
+    <li><strong>Open Food Facts, Open Beauty Facts und Open Products Facts</strong> (nur, wenn du eine Packung scannst): die App fragt diese freien, offenen Produkt-Datenbanken, wie die gescannte Nummer heißt. Sie bekommen die Produktnummer – nichts über dich, für wen es ist oder wann es genommen wird. Das Kamerabild bleibt im Scanner; das Haltbarkeitsdatum aus dem Code der Packung liest dein Gerät selbst.</li>
     <li><strong>Boop – unser Bote</strong> (auf Cloudflare Workers) mit <strong>Firebase Cloud Messaging</strong> (Google) und <strong>Apples Push-Dienst</strong>: Ändert sich etwas auf einem Gerät eurer Familie, sagt Boop den anderen „wach auf“. Er bekommt die Push-Adressen der Geräte, die Art der Nachricht, ein zufälliges Kennzeichen eurer Familie und eine mit dem eigenen Schlüssel eurer Familie versiegelte Notiz (ChaCha20 und HMAC-SHA256), die er nicht öffnen kann. Er reicht das an den Push-Dienst von Google oder Apple weiter und speichert nichts – keine Datenbank, kein Protokoll, wer wem geschrieben hat. Die Push-Adressen liegen nur in eurem Familienbuch. Um zustellen zu können, halten die Push-Dienste von Google und Apple die Push-Adresse jedes Geräts mit einer zufälligen Installationsnummer (Firebase-Installations-ID) fest, solange die App installiert ist – nie den Inhalt einer Notiz.</li>
   </ul>
   <p>Wie jede Webseite sehen diese Dienste die IP-Adresse deines Geräts und übliche technische Daten. Die App schickt ihnen keine eigene Kennung außer dem, was hier steht.</p>
