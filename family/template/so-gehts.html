@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So richtet ihr Lindenhaus Family ein</title>
+<meta name="description" content="Mit Bildern. Sucht euch einen Weg aus – nur der zählt. Etwa 15 bis 30 Minuten.">
+<style>
+:root { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4F1EA; --surface: #FFFFFF; --text: #1B2127; --dim: #5B6670; --accent: #B8402F; --line: #E3DED3; } }
+:root[data-theme="dark"] { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.5 "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 28px 16px 40px; }
+main { max-width: 980px; margin: 0 auto; }
+a { color: var(--accent); }
+header { display: flex; gap: 14px; align-items: center; }
+header img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+h1 { font-size: 1.75rem; font-weight: 300; margin: 0; line-height: 1.15; }
+.sub { color: var(--dim); margin: 4px 0 0; }
+.lang { margin-left: auto; align-self: flex-start; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; white-space: nowrap; }
+h2 { font-size: 1.15rem; font-weight: 500; margin: 30px 0 10px; }
+h2 span { border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.tip { color: var(--dim); font-size: .92rem; margin: -4px 0 10px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.way { display: grid; grid-template-columns: 40px 1fr; gap: 2px 10px; text-align: left; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; min-height: 60px; }
+.way .ic { grid-row: span 2; font-size: 1.7rem; line-height: 40px; text-align: center; }
+.way b { font-weight: 500; } .way span.d { color: var(--dim); font-size: .9rem; }
+.way:hover { border-color: var(--dim); }
+.way:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.way[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.path { counter-reset: n; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px 16px; align-items: start; }
+figure { margin: 0; counter-increment: n; }
+figure.wide { grid-column: 1 / -1; }
+figure.land { grid-column: span 2; }
+figure [data-way] i { font-style: normal; display: none; }
+@media print { figure [data-way] i { display: inline; } }
+figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: #0E1116; }
+figure.wide img { border-radius: 10px; max-width: 760px; }
+figcaption { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; margin-top: 9px; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
+figcaption::before { content: counter(n); width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 500;
+  text-align: center; line-height: 28px; font-size: .9rem; }
+.more { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: .92rem; }
+.printall { display: none; }
+/* a phone: each step a row – the picture at the start, its words beside it; wide pictures over their words */
+@media (max-width: 560px) { .shots { display: block; } figure { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 18px; }
+  figure.wide, figure.land { display: block; } figure.wide figcaption, figure.land figcaption { margin-top: 9px; }
+  figcaption { margin-top: 0; font-size: .92rem; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+  figcaption::before { width: 24px; height: 24px; line-height: 24px; } figure img { border-radius: 12px; } h1 { font-size: 1.45rem; } }
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  :root, :root:not([data-theme="dark"]), :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --text: #1B2127; --dim: #5B6670; --accent: #B8402F; --line: #DDD7CB; }
+  body { padding: 0; font-size: 10pt; } main { max-width: none; }
+  .lang, .tip { display: none; } .printall { display: block; color: var(--dim); }
+  .ways { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .way { min-height: 0; padding: 6px 8px; border-radius: 10px; grid-template-columns: 22px 1fr; gap: 1px 6px; font-size: 9pt; }
+  .way .ic { font-size: 1.05rem; line-height: 22px; } .way span.d { font-size: 8.2pt; line-height: 1.3; }
+  .more { margin-top: 12px; padding-top: 8px; font-size: 8.6pt; }
+  h2 { margin: 16px 0 6px; break-after: avoid; }
+  section.part { counter-reset: n; }
+  .shots { grid-template-columns: repeat(5, 1fr); gap: 10px 8px; }
+  figure { break-inside: avoid; } figure img { border-radius: 9px; } figure.wide img { max-width: 100%; max-height: 58mm; width: auto; }
+  figcaption { font-size: 8.6pt; grid-template-columns: 18px 1fr; gap: 5px; margin-top: 5px; }
+  figcaption::before { width: 18px; height: 18px; line-height: 18px; font-size: 8pt; }
+  [hidden] { display: block !important; }
+  figure [data-way] { display: block !important; margin-top: 2px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><div><h1>So richtet ihr Lindenhaus Family ein</h1><p class="sub">Mit Bildern. Sucht euch einen Weg aus – nur der zählt. Etwa 15 bis 30 Minuten.</p></div>
+  <a class="lang" href="how-it-works.html">English</a></header>
+<h2><span>Welcher Weg passt zu euch?</span></h2>
+<p class="tip">Tippt einen an – die anderen verschwinden.</p>
+<div class="ways"><button class='way' data-go='a' aria-pressed='false'><span class='ic'>💻</span><b>Am Computer</b><span class='d'>In Ruhe alle eintragen – die Seite denkt mit und sagt, wessen Handy ihr braucht.</span></button><button class='way' data-go='b' aria-pressed='false'><span class='ic'>📄</span><b>Auf Papier</b><span class='d'>Das Familienblatt drucken, mit dem Stift ausfüllen, mit der App fotografieren.</span></button><button class='way' data-go='c' aria-pressed='false'><span class='ic'>📗</span><b>Excel oder Google-Tabelle</b><span class='d'>Ihr habt schon eine Liste – oder nehmt unsere Vorlage.</span></button><button class='way' data-go='d' aria-pressed='false'><span class='ic'>✍</span><b>Direkt in der App</b><span class='d'>Eine kleine Familie, ganz ohne Liste.</span></button></div>
+<p class="printall">Im Druck stehen alle Wege untereinander – nehmt nur euren.</p>
+<div class="path" id="path"><section class='part' data-for='a'><h2><span>💻 Am Computer</span></h2><div class='shots'><figure><img src='bilder/web2-de.webp' alt='' loading='lazy'><figcaption><span>lindenhaus.app/family/setup öffnen und jeden eintragen: Name, Geburtstag, Rolle, Google-Adresse – ankreuzen, was stimmt.</span></figcaption></figure><figure><img src='bilder/web3-de.webp' alt='' loading='lazy'><figcaption><span>Die Seite sagt, wessen Handy du am Einrichtungstag brauchst – und wofür.</span></figcaption></figure><figure><img src='bilder/web4-de.webp' alt='' loading='lazy'><figcaption><span>Am Ende zeigt sie einen Code. Die Seite speichert nichts und schickt nichts.</span></figcaption></figure></div></section><section class='part' data-for='b'><h2><span>📄 Auf Papier</span></h2><div class='shots'><figure class=wide><img src='bilder/paper1-de.webp' alt='' loading='lazy'><figcaption><span>Das Familienblatt drucken (die Vorlage, Seite 2 und 3) und ausfüllen – eine Zeile pro Person, Kreuze in die Kästchen. Nie ein Passwort.</span></figcaption></figure></div></section><section class='part' data-for='c'><h2><span>📗 Excel oder Google-Tabelle</span></h2><div class='shots'><figure class=wide><img src='bilder/excel-de.webp' alt='' loading='lazy'><figcaption><span>Die Excel-Vorlage ausfüllen – oder eure eigene Liste mit Spalten wie Name, Geburtstag, Haushalt. Als .xlsx oder .csv aufs Handy (Google Tabellen: Datei › Herunterladen).</span></figcaption></figure></div></section><section class='part' data-for='abc'><h2><span>Dann in der App – bei allen drei Wegen gleich</span></h2><div class='shots'><figure><img src='bilder/gd02-de.webp' alt='' loading='lazy'><figcaption><span>In der App „Die ganze Familie auf einmal“ (gleich bei der Einrichtung, sonst Einstellungen › Familie) › <span data-way='a'><i>💻</i> „Der Code von der Einrichtungsseite“ – scannen.</span> <span data-way='b'><i>📄</i> „Foto vom Papier“ – jedes Blatt einmal, mit allen vier schwarzen Ecken.</span> <span data-way='c'><i>📗</i> „Excel-Liste oder CSV“ – oder die Datei mit Lindenhaus Family teilen.</span></span></figcaption></figure><figure><img src='bilder/gd03-de.webp' alt='' loading='lazy'><figcaption><span>Die App zeigt die Familie, wie sie sie verstanden hat – jeden Haushalt, jeden Menschen, jedes Kreuz. Stimmt alles: übernehmen.</span></figcaption></figure><figure><img src='bilder/gd04-de.webp' alt='' loading='lazy'><figcaption><span>Dann nacheinander: Google je Handy, die anderen Handys, das Display, Untis, die Kalender. Jeder Schritt geht auch später.</span></figcaption></figure></div></section><section class='part' data-for='d'><h2><span>✍ Direkt in der App</span></h2><div class='shots'><figure><img src='bilder/gd01-de.webp' alt='' loading='lazy'><figcaption><span>Die App laden und öffnen › „Eine neue Familie einrichten“.</span></figcaption></figure><figure><img src='bilder/gd08-de.webp' alt='' loading='lazy'><figcaption><span>Einstellungen › Familie › „＋ jemand hier“ – je Person Name und Geburtstag. Oder in „Die ganze Familie auf einmal“ alle zusammen tippen oder diktieren.</span></figcaption></figure></div></section></div>
+<div class="path"><section class='part after'><h2><span>Danach – für alle</span></h2><div class='shots'><figure><img src='bilder/gd05-de.webp' alt='' loading='lazy'><figcaption><span>Ein Handy dazuholen: auf deinem Handy „Ein Gerät dazuholen“ › die Person › „Code zeigen“. Das neue Handy wählt „Unsere Familie ist schon auf einem Gerät“ und scannt.</span></figcaption></figure><figure class=land><img src='bilder/gd06-de.webp' alt='' loading='lazy'><figcaption><span>Ein Familien-Display (Tablet, Fernseher, PC): dort „Ein Display für alle“ – es zeigt seinen Code. Auf deinem Handy „Ein Gerät dazuholen“ › „Seinen Code scannen“.</span></figcaption></figure><figure><img src='bilder/gd07-de.webp' alt='' loading='lazy'><figcaption><span>Ohne alte Daten: „Alles für uns einrichten“ – ein paar Dienste, Routinen nach Alter, eine Essenswoche. Erst gezeigt, dann ein Tipp.</span></figcaption></figure></div></section></div>
+<p class="more">Alles in Worten, mit jeder Situation (zwei iPhones, Kinder, Großeltern, mehrere Haushalte, ein neues Handy): <a href='lindenhaus-einrichtung.pdf'>die Anleitung (PDF)</a> · <a href='./'>alle Vorlagen</a> · <a href='../privacy.html#de'>Datenschutz</a></p>
+</main>
+<script>
+(function () {
+  var root = document.querySelector('.path'), buttons = document.querySelectorAll('.way');
+  function pick(w) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.go === w ? 'true' : 'false'); });
+    document.querySelectorAll('.part[data-for]').forEach(function (s) { s.hidden = s.dataset.for.indexOf(w) < 0; });
+    document.querySelectorAll('figure [data-way]').forEach(function (e) { e.hidden = e.dataset.way !== w; });
+    root.classList.add('picked');
+    try { localStorage.setItem('lhf-way', w); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.go); document.getElementById('path').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+  var w = null; try { w = localStorage.getItem('lhf-way'); } catch (e) {}
+  if (w && document.querySelector('.way[data-go="' + w + '"]')) pick(w); else {
+    // before a choice: only the choice and the part for everyone
+    document.querySelectorAll('.part[data-for]').forEach(function (s) { s.hidden = true; });
+  }
+})();
+</script>
+</body>
+</html>
