@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family list template</title>
+<meta name="description" content="Lindenhaus Family – the template for bringing in the whole family at once: a spreadsheet, a CSV or a sheet to print, with what you need on top.">
+<style>
+  :root { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; } }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4F1EA; --surface: #FFFFFF; --text: #1B2127; --dim: #5B6670; --accent: #B8402F; --line: #E3DED3; } }
+  :root[data-theme="dark"] { --bg: #0E1116; --surface: #161B22; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; padding: 40px 16px; }
+  main { max-width: 620px; width: 100%; background: var(--surface); border-radius: 22px; padding: 28px 22px; box-sizing: border-box; }
+  h1 { font-size: 1.7rem; margin: 4px 0 6px; font-weight: 400; } h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+  p { color: var(--dim); margin: 6px 0; }
+  strong { color: var(--text); } a { color: var(--accent); }
+  .lang { display: flex; gap: 10px; margin: 10px 0 14px; } .lang a { text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
+  .files { display: grid; gap: 10px; margin: 10px 0; }
+  .file { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line);
+    border-radius: 14px; text-decoration: none; color: var(--text); min-height: 60px; box-sizing: border-box; }
+  .file:hover { border-color: var(--accent); }
+  .file .ic { font-size: 1.6rem; text-align: center; } .file b { display: block; font-weight: 500; } .file span { color: var(--dim); font-size: .92rem; }
+  ul.need { list-style: none; padding: 0; margin: 8px 0; } ul.need li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  ul.need b { font-weight: 500; } ul.need span { color: var(--dim); display: block; font-size: .92rem; }
+  ol { padding-left: 1.3em; color: var(--dim); } ol li { margin: 6px 0; }
+  .note { border-left: 3px solid var(--accent); padding: 8px 12px; margin: 16px 0 0; color: var(--dim); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  .small { font-size: .9rem; } main > .small:last-child { margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+<section id="en" lang="en">
+  <h1>The whole family at once</h1>
+  <p>Fill in the family once – on paper or in a spreadsheet – and Lindenhaus Family sets everyone up in a few minutes.</p>
+  <div class="lang"><a href="#en">English</a><a href="#de">Deutsch</a></div>
+  <h2>The templates</h2>
+  <div class="files"><a class="file" href="lindenhaus-family-template.xlsx" download><span class="ic">📗</span><span><b>Spreadsheet (Excel)</b><span>the first sheet is your family, the second shows an example</span></span></a><a class="file" href="lindenhaus-family-template.csv" download><span class="ic">📄</span><span><b>CSV</b><span>the people's columns, for Numbers, Google Sheets or LibreOffice – the households and the whole family then in the app</span></span></a><a class="file" href="lindenhaus-family-sheet.pdf" download><span class="ic">🖨</span><span><b>Sheets to print (PDF)</b><span>what you need, then two sheets with boxes to tick – fill them in and photograph them with the app</span></span></a><a class="file" href="family-sheet.html"><span class="ic">🌐</span><span><b>Sheets to print (in the browser)</b><span>the same, printed straight from here – at 100 %</span></span></a></div>
+  <p class="small">Columns: Household, Name, Birthday, Role, Parents (child of), Google address, Google signed in by, Manager, Own phone, No app, School, Class, Untis. Your own list works too – the app recognises these words in other orders and other spellings.</p>
+  <h2>What you need</h2>
+  <ul class="need"><li><b>The list or the page</b><span>one of the templates here – or your own list, or just type in the app</span></li><li><b>Everyone's Google address</b><span>only the address – never a password</span></li><li><b>Their phones, or the people themselves</b><span>each says yes once – who is away gets an invitation</span></li><li><b>Each child's Untis code</b><span>in the Untis app under the profile – one scan each</span></li><li><b>The shared devices</b><span>tablet, TV – on, in the home Wi-Fi</span></li><li><b>A PIN for the grown-ups</b><span>only where a device belongs to everyone</span></li></ul>
+  <h2>How it works</h2>
+  <ol><li>Fill in a template – the spreadsheet on a computer or the sheet with a pen; one person per line.</li><li>In the app: Settings › Family › 'The whole family at once' – share the file with Lindenhaus Family, or photograph the sheet (it also comes right in the setup).</li><li>Check the family on the board, take it over with one tap – then everyone's Google and the children's Untis, one after the other.</li></ol>
+  <p class="note">Passwords, PINs and keys do not belong in the list – the app never reads them and asks you to delete such a file.</p>
+</section>
+<hr>
+<section id="de" lang="de">
+  <h1>Die ganze Familie auf einmal</h1>
+  <p>Die Familie einmal aufschreiben – auf Papier oder in einer Tabelle – und Lindenhaus Family richtet alle in ein paar Minuten ein.</p>
+  
+  <h2>Die Vorlagen</h2>
+  <div class="files"><a class="file" href="lindenhaus-familie-vorlage.xlsx" download><span class="ic">📗</span><span><b>Excel-Vorlage</b><span>das erste Blatt ist eure Familie, das zweite zeigt ein Beispiel</span></span></a><a class="file" href="lindenhaus-familie-vorlage.csv" download><span class="ic">📄</span><span><b>CSV</b><span>die Spalten der Menschen, für Numbers, Google Tabellen oder LibreOffice – Haushalte und die ganze Familie dann in der App</span></span></a><a class="file" href="lindenhaus-familienblatt.pdf" download><span class="ic">🖨</span><span><b>Blätter zum Ausdrucken (PDF)</b><span>das brauchst du, dann zwei Blätter mit Kästchen zum Ankreuzen – ausfüllen und mit der App fotografieren</span></span></a><a class="file" href="familienblatt.html"><span class="ic">🌐</span><span><b>Blätter zum Ausdrucken (im Browser)</b><span>dasselbe, direkt von hier gedruckt – in 100 %</span></span></a></div>
+  <p class="small">Spalten: Haushalt, Name, Geburtstag, Rolle, Eltern (Kind von), Google-Adresse, Google bei, Verwalter, Eigenes Handy, Ohne App, Schule, Klasse, Untis. Eine eigene Liste geht auch – die App erkennt diese Wörter auch in anderer Reihenfolge und Schreibweise.</p>
+  <h2>Das brauchst du</h2>
+  <ul class="need"><li><b>Die Liste oder das Papier</b><span>eine der Vorlagen hier – oder eine eigene Liste, oder einfach in der App tippen</span></li><li><b>Die Google-Adressen aller</b><span>nur die Adresse – nie ein Passwort</span></li><li><b>Ihre Handys – oder die Leute selbst</b><span>jeder sagt einmal ja – wer fehlt, bekommt eine Einladung</span></li><li><b>Der Untis-Code jedes Kindes</b><span>in der Untis-App im Profil – je ein Scan</span></li><li><b>Die gemeinsamen Geräte</b><span>Tablet, Fernseher – an, im WLAN zu Hause</span></li><li><b>Eine PIN für die Erwachsenen</b><span>nur wo ein Gerät allen gehört</span></li></ul>
+  <h2>So geht's</h2>
+  <ol><li>Eine Vorlage ausfüllen – die Tabelle am Rechner oder das Blatt mit dem Stift; pro Person eine Zeile.</li><li>In der App: Einstellungen › Familie › „Die ganze Familie auf einmal“ – die Datei mit Lindenhaus Family teilen oder das Blatt fotografieren (kommt auch gleich bei der Einrichtung).</li><li>Die Familie auf der Tafel prüfen, mit einem Tipp übernehmen – dann nacheinander Google und die Untis-Codes der Kinder.</li></ol>
+  <p class="note">Passwörter, PINs und Schlüssel gehören nicht in die Liste – die App liest sie nie und bittet darum, so eine Datei zu löschen.</p>
+</section>
+<p class="small"><a href="../">Lindenhaus Family</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../privacy.html#de">Datenschutz</a></p>
+</main>
+</body>
+</html>
