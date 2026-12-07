@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family setup</title>
+<meta name="description" content="Lindenhaus Family – enter your family once, see everything you need for the setup, and scan one code with the app. Nothing is saved or sent.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #0E1116; --surface: #161B22; --raise: #1C222B; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; --ok: #4CC38A; --warn: #E8B44C; --field: #0F1319; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E1116; --surface: #161B22; --raise: #1C222B; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; --ok: #4CC38A; --warn: #E8B44C; --field: #0F1319; } }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4F1EA; --surface: #FFFFFF; --raise: #FAF8F3; --text: #1B2127; --dim: #5B6670; --accent: #B8402F; --line: #E3DED3; --ok: #1F8A5B; --warn: #9A6A00; --field: #FFFFFF; } }
+  :root[data-theme="dark"] { --bg: #0E1116; --surface: #161B22; --raise: #1C222B; --text: #E8EEF2; --dim: #9AA6B2; --accent: #E0604E; --line: #262D36; --ok: #4CC38A; --warn: #E8B44C; --field: #0F1319; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 16px 60px; }
+  main { max-width: 860px; margin: 0 auto; }
+  header { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header > div:nth-child(2) { flex: 1 1 260px; }
+  header img { width: 52px; height: 52px; border-radius: 13px; }
+  h1 { font-size: 1.7rem; font-weight: 400; margin: 0; line-height: 1.15; }
+  .sub { color: var(--dim); margin: 2px 0 0; }
+  .privacy { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--dim); border-radius: 0 10px 10px 0; font-size: .95rem; }
+  .lang { margin-left: auto; display: flex; gap: 6px; }
+  .lang button { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 99px; padding: 4px 12px; font: inherit; cursor: pointer; }
+  .lang button.on { color: var(--text); border-color: var(--accent); }
+  nav.steps { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; margin: 18px -16px 0; padding: 10px 16px; background: var(--bg); overflow-x: auto; }
+  nav.steps button { flex: 1 0 auto; background: none; border: 0; color: var(--dim); font: inherit; padding: 8px 10px 10px; cursor: pointer; border-bottom: 2px solid var(--line); white-space: nowrap; min-height: 44px; }
+  nav.steps button.on { color: var(--text); border-bottom-color: var(--accent); }
+  nav.steps b { font-weight: 500; margin-right: 6px; }
+  section.step { display: none; padding-top: 14px; }
+  section.step.on { display: block; }
+  h2 { font-size: 1.25rem; font-weight: 500; margin: 18px 0 8px; }
+  h3 { font-size: 1.05rem; font-weight: 500; margin: 0; }
+  p { margin: 6px 0; }
+  .dim { color: var(--dim); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 12px 0; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--dim); }
+  input[type=text], input[type=email], input[type=date], select { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-height: 44px; width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input.bad { border-color: var(--warn); }
+  .ticks { display: flex; flex-wrap: wrap; gap: 8px; }
+  label.t { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px 6px 8px; min-height: 36px; cursor: pointer; font-size: .92rem; user-select: none; }
+  label.t input { width: 18px; height: 18px; accent-color: var(--accent); }
+  label.t:has(input:checked) { border-color: var(--accent); }
+  .home { border-top: 3px solid var(--accent); }
+  .person { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .person .top { display: grid; gap: 10px; grid-template-columns: 1.2fr 1fr 1fr; }
+  .person .mid { display: grid; gap: 10px; grid-template-columns: 1.3fr 1.6fr; margin-top: 10px; }
+  .person .bot { display: grid; gap: 10px; grid-template-columns: 1.6fr .6fr; margin-top: 10px; }
+  .person .ticks { margin-top: 10px; }
+  @media (max-width: 640px) { .person .top, .person .mid, .person .bot { grid-template-columns: 1fr; } }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row .grow { flex: 1; }
+  button.pill { font: inherit; border-radius: 99px; padding: 9px 18px; min-height: 44px; cursor: pointer; border: 1px solid var(--line); background: none; color: var(--text); }
+  button.pill.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.x { background: none; border: 0; color: var(--dim); font-size: 1.2rem; cursor: pointer; min-width: 44px; min-height: 44px; border-radius: 22px; }
+  button.x:hover { color: var(--accent); }
+  .hints { list-style: none; padding: 0; margin: 0; }
+  .hints li { padding: 8px 12px; border-radius: 10px; margin: 6px 0; background: var(--surface); border-left: 3px solid var(--warn); }
+  .hints li.info { border-left-color: var(--dim); color: var(--dim); }
+  .hints li.ok { border-left-color: var(--ok); }
+  .plan { list-style: none; padding: 0; margin: 0; }
+  .plan li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .plan li .ic { font-size: 1.4rem; text-align: center; }
+  .plan li b { font-weight: 500; }
+  .plan li label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .plan li input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ok); flex: none; }
+  .codes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 10px; }
+  .code { background: #fff; color: #1B2127; border-radius: 16px; padding: 16px; text-align: center; }
+  .code img { width: 100%; max-width: 320px; image-rendering: pixelated; }
+  .code .cap { font-weight: 500; margin-top: 6px; }
+  .code a { color: #B8402F; font-size: .9rem; }
+  /* the animation */
+  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px; }
+  .stage svg { width: 100%; height: auto; display: block; }
+  .scene { opacity: 0; transition: opacity .6s ease; }
+  .scene.on { opacity: 1; }
+  .cap { text-align: center; min-height: 3.2em; margin: 8px 0 2px; font-size: 1.05rem; }
+  .dots { display: flex; justify-content: center; gap: 8px; }
+  .dots button { width: 10px; height: 10px; border-radius: 5px; border: 0; background: var(--line); padding: 0; cursor: pointer; }
+  .dots button.on { background: var(--accent); width: 22px; }
+  .fill { animation: fill 1.6s ease forwards; transform-box: fill-box; transform-origin: left; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .slide { animation: slide 1.4s ease forwards; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-118px); } }
+  .scan { animation: scan 1.2s ease-in-out infinite alternate; }
+  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(64px); } }
+  .pop { animation: pop .5s ease backwards; transform-box: fill-box; transform-origin: center; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .steplist { counter-reset: s; list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .steplist li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+  .steplist li::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; border-radius: 14px; background: var(--accent); color: #fff; text-align: center; line-height: 28px; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .scene { transition: none; } .fill, .slide, .scan, .pop { animation: none; } }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; } nav.steps, .lang, .noprint, header .privacy { display: none !important; }
+    section.step { display: none !important; } section.step.on { display: block !important; }
+    body.printing section.step { display: none !important; } body.printing section.step.print { display: block !important; }
+    .card, .person { border-color: #ccc; background: #fff; } .plan li { break-inside: avoid; } .code { break-inside: avoid; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.png" alt="">
+  <div><h1 id="t-title"></h1><p class="sub" id="t-sub"></p></div>
+  <div class="lang noprint"><button id="l-de">Deutsch</button><button id="l-en">English</button></div>
+</header>
+<p class="privacy" id="t-privacy"></p>
+
+<nav class="steps" id="tabs"></nav>
+
+<!-- 1 · how it goes -->
+<section class="step" id="s1">
+  <div class="stage">
+    <svg viewBox="0 0 600 270" role="img" aria-labelledby="cap">
+      <defs>
+        <g id="qr">
+          <rect width="72" height="72" fill="#fff"/>
+          <g fill="#111">
+            <rect x="4" y="4" width="20" height="20"/><rect x="8" y="8" width="12" height="12" fill="#fff"/><rect x="11" y="11" width="6" height="6"/>
+            <rect x="48" y="4" width="20" height="20"/><rect x="52" y="8" width="12" height="12" fill="#fff"/><rect x="55" y="11" width="6" height="6"/>
+            <rect x="4" y="48" width="20" height="20"/><rect x="8" y="52" width="12" height="12" fill="#fff"/><rect x="11" y="55" width="6" height="6"/>
+            <rect x="30" y="6" width="5" height="5"/><rect x="38" y="12" width="5" height="5"/><rect x="30" y="20" width="5" height="5"/><rect x="34" y="30" width="5" height="5"/>
+            <rect x="44" y="34" width="5" height="5"/><rect x="56" y="30" width="5" height="5"/><rect x="62" y="40" width="5" height="5"/><rect x="28" y="40" width="5" height="5"/>
+            <rect x="36" y="48" width="5" height="5"/><rect x="48" y="52" width="5" height="5"/><rect x="58" y="58" width="5" height="5"/><rect x="40" y="62" width="5" height="5"/>
+            <rect x="6" y="30" width="5" height="5"/><rect x="16" y="36" width="5" height="5"/><rect x="50" y="44" width="5" height="5"/><rect x="30" y="56" width="5" height="5"/>
+          </g>
+        </g>
+        <g id="phone"><rect width="64" height="116" rx="12" fill="#1B2127" stroke="#E8EEF2" stroke-width="2"/><rect x="6" y="12" width="52" height="88" rx="4" fill="#0E1116"/></g>
+        <clipPath id="round"><rect x="240" y="45" width="120" height="120" rx="28"/></clipPath>
+        <g id="check"><circle r="13" fill="#4CC38A"/><path d="M-6 0 l4 5 l9 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </defs>
+      <!-- the laptop, always there in the first scenes -->
+      <g id="sc0" class="scene">
+        <rect x="70" y="40" width="250" height="160" rx="10" fill="#1B2127" stroke="#9AA6B2" stroke-width="2"/>
+        <path d="M40 210 h310 l-20 16 h-270 z" fill="#9AA6B2"/>
+        <g fill="#E0604E"><rect class="fill" x="92" y="64" width="120" height="10" rx="5"/></g>
+        <g fill="#9AA6B2"><rect class="fill" style="animation-delay:.3s" x="92" y="88" width="200" height="8" rx="4"/>
+          <rect class="fill" style="animation-delay:.6s" x="92" y="106" width="170" height="8" rx="4"/>
+          <rect class="fill" style="animation-delay:.9s" x="92" y="124" width="190" height="8" rx="4"/>
+          <rect class="fill" style="animation-delay:1.2s" x="92" y="142" width="140" height="8" rx="4"/>
+          <rect class="fill" style="animation-delay:1.5s" x="92" y="160" width="160" height="8" rx="4"/></g>
+        <g transform="translate(400 60)">
+          <circle cx="40" cy="40" r="22" fill="#E0604E"/><rect x="16" y="66" width="48" height="70" rx="22" fill="#E0604E"/>
+          <circle cx="104" cy="44" r="20" fill="#4CC38A"/><rect x="82" y="68" width="44" height="66" rx="20" fill="#4CC38A"/>
+          <circle cx="160" cy="70" r="15" fill="#E8B44C"/><rect x="143" y="88" width="34" height="46" rx="15" fill="#E8B44C"/>
+        </g>
+      </g>
+      <g id="sc1" class="scene">
+        <rect x="70" y="40" width="250" height="160" rx="10" fill="#1B2127" stroke="#9AA6B2" stroke-width="2"/>
+        <path d="M40 210 h310 l-20 16 h-270 z" fill="#9AA6B2"/>
+        <use href="#qr" x="159" y="74" class="pop"/>
+        <use href="#phone" x="460" y="70"/>
+      </g>
+      <g id="sc2" class="scene">
+        <rect x="70" y="40" width="250" height="160" rx="10" fill="#1B2127" stroke="#9AA6B2" stroke-width="2"/>
+        <path d="M40 210 h310 l-20 16 h-270 z" fill="#9AA6B2"/>
+        <use href="#qr" x="159" y="74"/>
+        <g class="slide"><use href="#phone" x="460" y="70"/><rect class="scan" x="470" y="92" width="44" height="3" fill="#E0604E"/></g>
+      </g>
+      <g id="sc3" class="scene">
+        <circle cx="122" cy="48" r="13" fill="#E0604E"/><use href="#phone" x="90" y="70"/><use href="#check" x="122" y="128" class="pop"/>
+        <circle cx="242" cy="48" r="13" fill="#4CC38A"/><use href="#phone" x="210" y="70"/><use href="#check" x="242" y="128" class="pop" style="animation-delay:.4s"/>
+        <circle cx="362" cy="50" r="11" fill="#E8B44C"/><use href="#phone" x="330" y="70"/><use href="#check" x="362" y="128" class="pop" style="animation-delay:.8s"/>
+        <circle cx="482" cy="48" r="13" fill="#8FA8E8"/><use href="#phone" x="450" y="70"/><use href="#check" x="482" y="128" class="pop" style="animation-delay:1.2s"/>
+      </g>
+      <g id="sc4" class="scene">
+        <rect x="70" y="50" width="260" height="170" rx="14" fill="#1B2127" stroke="#9AA6B2" stroke-width="2"/>
+        <use href="#qr" x="164" y="99" class="pop"/>
+        <g class="slide"><use href="#phone" x="470" y="80"/><rect class="scan" x="480" y="102" width="44" height="3" fill="#E0604E"/></g>
+      </g>
+      <g id="sc5" class="scene">
+        <image href="icon.png" x="240" y="45" width="120" height="120" clip-path="url(#round)"/>
+        <use href="#check" x="350" y="155" class="pop" style="animation-delay:.5s"/>
+      </g>
+    </svg>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="dots noprint" id="dots"></div>
+  </div>
+  <ol class="steplist" id="t-steps"></ol>
+  <p class="row noprint" style="margin-top:16px"><span class="grow"></span><button class="pill main" data-go="2" id="t-start"></button></p>
+</section>
+
+<!-- 2 · who belongs -->
+<section class="step" id="s2">
+  <div class="card">
+    <h3 id="t-whole"></h3>
+    <div class="grid" style="margin-top:10px">
+      <label class="f"><span id="t-country"></span><select id="country"></select></label>
+      <label class="f"><span id="t-region"></span><input type="text" id="region" maxlength="40"></label>
+    </div>
+    <div class="ticks" style="margin-top:12px">
+      <label class="t"><input type="checkbox" id="newCal" checked><span id="t-newCal"></span></label>
+      <label class="t"><input type="checkbox" id="takeCal"><span id="t-takeCal"></span></label>
+      <label class="t"><input type="checkbox" id="starter" checked><span id="t-starter"></span></label>
+    </div>
+  </div>
+  <div id="homes"></div>
+  <p class="row noprint"><button class="pill" id="addHome"></button><span class="grow"></span><button class="pill main" data-go="3" id="t-next2"></button></p>
+  <h2 id="t-hintsTitle"></h2>
+  <ul class="hints" id="hints"></ul>
+  <datalist id="names"></datalist>
+</section>
+
+<!-- 3 · what you need -->
+<section class="step" id="s3">
+  <div class="card">
+    <label class="f"><span id="t-organiser"></span><select id="organiser"></select></label>
+    <p class="dim" id="t-time"></p>
+  </div>
+  <ul class="plan" id="plan"></ul>
+  <p class="row noprint" style="margin-top:16px"><button class="pill" id="printPlan"></button><span class="grow"></span><button class="pill main" data-go="4" id="t-next3"></button></p>
+</section>
+
+<!-- 4 · the code -->
+<section class="step" id="s4">
+  <p id="t-codeLead"></p>
+  <ul class="hints" id="codeHints"></ul>
+  <div class="codes" id="codes"></div>
+  <ol class="steplist" id="t-codeSteps"></ol>
+  <p class="row noprint" style="margin-top:16px"><button class="pill" id="printCode"></button></p>
+</section>
+</main>
+
+<script src="qrcode.js"></script>
+<script>
+"use strict";
+// 🔳 Lindenhaus Family – the family once, in fields (the paper sheet as a page). Nothing is saved, nothing is sent: everything stays in this
+// window and goes into one code (or a few) that the app scans – "LHF1:" + base64url(deflate-raw(JSON)), read by logic/FamilyCode.kt.
+// Whose phone says yes for whose Google is worked out the way the app does it (data/FamilyIntake.kt › holderOf).
+
+const T = {
+  de: {
+    title: "Die Familie eintragen", sub: "Einmal alles – dann richtet die App die Familie mit einem Scan ein.",
+    privacy: "Diese Seite speichert nichts und schickt nichts: Alles bleibt in diesem Fenster und wird am Ende zu einem Code, den die App scannt. Schließt du das Fenster, ist alles weg.",
+    tabs: ["So geht's", "Wer gehört dazu", "Was du brauchst", "Der Code"],
+    scenes: ["Du trägst die Familie hier ein – wer wo wohnt, wer verwaltet, wer ein Handy hat.",
+      "Die Seite macht daraus einen Code – nur in diesem Fenster.",
+      "Dein Handy scannt ihn in Lindenhaus Family – und die ganze Familie ist drin.",
+      "Jeder sagt einmal ja: auf dem eigenen Handy, Kinder ohne Handy auf dem eines Elternteils.",
+      "Das Familien-Display zeigt seinen Code – dein Handy scannt ihn, es richtet sich selbst ein.",
+      "Fertig – von A bis Z eingerichtet. Nichts fehlt, nichts geht verloren."],
+    steps: ["<b>Wer gehört dazu:</b> jeden Haushalt und jeden Menschen eintragen – die Seite denkt mit.",
+      "<b>Was du brauchst:</b> die Liste, wessen Handy und welches Gerät du am Einrichtungstag brauchst.",
+      "<b>Der Code:</b> in der App scannen: Einstellungen › Familie › „Die ganze Familie auf einmal“ › „Der Code von der Einrichtungsseite“.",
+      "<b>Nacheinander:</b> die App führt durch die Google-Freigaben, die Handys, die Displays und Untis."],
+    start: "Los geht's", next: "Weiter",
+    whole: "Die ganze Familie", country: "Land (Feiertage, Schulferien, Ladentage)", region: "Region – Bundesland, Kanton, Staat",
+    newCal: "Gemeinsame Kalender in Google neu anlegen (empfohlen)", takeCal: "Bisherige Google-Kalender übernehmen und aufräumen",
+    starter: "Startpaket: ein paar Dienste, Routinen nach Alter, eine Woche Abendessen",
+    home: "Haushalt", homeName: "Straße mit Hausnummer – oder nur der Ort", town: "Ort (für Wetter und Feiertage)", display: "Familien-Display (Tablet, Fernseher, PC)",
+    addHome: "＋ Haushalt", addPerson: "＋ Person", remove: "Entfernen",
+    name: "Name", birth: "Geburtstag", role: "Rolle", parents: "Kind von … (Namen, mit Komma)", google: "Google-Adresse (nie ein Passwort)",
+    admin: "Verwalter", phone: "eigenes Handy", noApp: "ohne App", untis: "Schule mit Untis", school: "Schule", cls: "Klasse",
+    roles: { "": "–", mutter: "Mama", vater: "Papa", teen_tochter: "Tochter", teen_sohn: "Sohn", kleinkind: "Baby / kleines Kind", oma: "Oma", opa: "Opa",
+      tante: "Tante", onkel: "Onkel", partnerin: "Partnerin", partner: "Partner", katze: "Haustier" },
+    hintsTitle: "Hast du an alles gedacht?",
+    h: { none: "Trag mindestens zwei Menschen ein.", noAdmin: "Noch niemand verwaltet die Familie – kreuze bei dir „Verwalter“ an.",
+      oneAdmin: "Nur eine Person verwaltet – eine zweite hilft, wenn ein Handy verloren geht.",
+      childAdmin: n => `${n} ist ein Kind – „Verwalter“ zählt nur bei Erwachsenen.`,
+      phoneQ: n => `${n} ist ${"{a}"} – hat ${n} ein eigenes Handy? Dann „eigenes Handy“ ankreuzen.`,
+      noParents: n => `Wessen Kind ist ${n}? „Kind von …“ eintragen.`, unknownParent: (n, p) => `„${p}“ steht bei ${n} als Elternteil, ist aber nicht eingetragen.`,
+      noBirth: n => `Ohne Geburtstag kennt die App das Alter von ${n} nicht (Kinderplatz, Geburtstag im Kalender).`,
+      badMail: n => `Die Google-Adresse von ${n} sieht nicht richtig aus.`, noMail: n => `${n} hat keine Google-Adresse – dann ohne eigenen Familienkalender in der Kalender-App. Später geht's auch.`,
+      untisSchool: n => `Bei ${n} ist Untis angekreuzt – wie heißt die Schule?`, noHomeName: "Ein Haushalt hat noch keinen Namen (Straße oder Ort).",
+      same: n => `Zwei Menschen heißen „${n}“ – bitte unterscheiden, z. B. mit dem Nachnamen.`, unnamed: "Eine Zeile hat Angaben, aber keinen Namen.",
+      allGood: "Alles da – weiter zu „Was du brauchst“." },
+    organiser: "Wer richtet ein? (dein Handy)", time: m => `Rechne mit etwa ${m} Minuten, wenn alle da sind.`,
+    plan: { your: (n) => `<b>Dein Handy (${n})</b> – Lindenhaus Family geladen. Damit scannst du am Ende den Code.`,
+      phone: (n) => `<b>${n}s Handy</b>`, own: "App laden, „Unsere Familie ist schon auf einem Gerät“, deinen Code scannen",
+      google: (l) => `Google-Ja für ${l}`, untis: (n, s) => `Untis-Code von ${n}${s ? " (" + s + ")" : ""}: in der Untis-App Profil › Freigaben › Zugriff über Untis Mobile › Anzeigen`,
+      display: (h) => `<b>Familien-Display im Haushalt ${h}</b> – Tablet, Fernseher oder PC an, im WLAN, Lindenhaus Family geladen („Ein Display für alle“).`,
+      pin: "<b>Eine PIN für die Erwachsenen</b> überlegen – sie schützt Persönliches auf dem Display.",
+      wifi: "<b>Alle Geräte im selben WLAN zu Hause</b> – so findet ein Gerät das andere beim Scannen.",
+      noApp: (l, n) => `<b>Ohne App: ${l}</b> – ${n > 1 ? "gehören dazu, brauchen nichts" : "gehört dazu, braucht nichts"}.`,
+      cal: "<b>Familienkalender:</b> legt die App auf dem Handy eines Verwalters an – dort einmal Google erlauben.",
+      take: "<b>Bisherige Kalender:</b> jeder übernimmt seine einmal auf dem eigenen Handy.",
+      starter: "<b>Startpaket:</b> nach dem Einrichten „Alles für uns einrichten“ – erst gezeigt, dann ein Tipp.",
+      later: "Wer am Einrichtungstag fehlt, bekommt eine Einladung – nichts wartet darauf." },
+    printPlan: "Liste drucken", codeLead: "Scanne den Code in Lindenhaus Family – die Familie erscheint auf der Tafel, du prüfst sie und übernimmst sie mit einem Tipp. Auf dem Handy ausgefüllt? Den Code als Bild speichern und auf einem anderen Bildschirm öffnen – oder ausdrucken.",
+    codeSteps: ["In der App: Einstellungen › Familie › „Die ganze Familie auf einmal“.", "„Der Code von der Einrichtungsseite“ – den Code scannen (bei mehreren: einen nach dem anderen).",
+      "Prüfen, übernehmen – dann führt die App durch alles Weitere."],
+    part: (i, n) => n > 1 ? `Teil ${i} von ${n}` : "Euer Familien-Code", save: "Als Bild speichern", printCode: "Code drucken",
+    codeEmpty: "Noch kein Code – trag zuerst die Familie ein.", leave: "Die Eingaben gehen verloren – trotzdem verlassen?",
+    years: n => `${n} Jahre alt`,
+  },
+  en: {
+    title: "Enter your family", sub: "Everything once – then the app sets up the family with one scan.",
+    privacy: "This page saves nothing and sends nothing: everything stays in this window and becomes, at the end, a code the app scans. Close the window and it is gone.",
+    tabs: ["How it goes", "Who belongs", "What you need", "The code"],
+    scenes: ["You enter the family here – who lives where, who manages, who has a phone.",
+      "The page turns it into a code – only in this window.",
+      "Your phone scans it in Lindenhaus Family – and the whole family is in.",
+      "Everyone says yes once: on their own phone, children without a phone on a parent's.",
+      "The family display shows its code – your phone scans it, and it sets itself up.",
+      "Done – set up from A to Z. Nothing missing, nothing lost."],
+    steps: ["<b>Who belongs:</b> enter every household and every person – the page thinks along.",
+      "<b>What you need:</b> the list of whose phone and which device you need on the setup day.",
+      "<b>The code:</b> scan it in the app: Settings › Family › 'The whole family at once' › 'The code from the setup page'.",
+      "<b>One after the other:</b> the app guides you through the Google yeses, the phones, the displays and Untis."],
+    start: "Let's start", next: "Next",
+    whole: "The whole family", country: "Country (holidays, school holidays, shops' days)", region: "Region – state, province, county",
+    newCal: "Create the family's shared calendars in Google (recommended)", takeCal: "Take over existing Google calendars and tidy them",
+    starter: "Starter kit: a few chores, routines by age, a week of dinners",
+    home: "Household", homeName: "Street and number – or just the town", town: "Town (weather and holidays)", display: "Family display (tablet, TV, PC)",
+    addHome: "＋ Household", addPerson: "＋ Person", remove: "Remove",
+    name: "Name", birth: "Birthday", role: "Role", parents: "Child of … (names, with commas)", google: "Google address (never a password)",
+    admin: "Manager", phone: "own phone", noApp: "no app", untis: "school with Untis", school: "School", cls: "Class",
+    roles: { "": "–", mutter: "Mum", vater: "Dad", teen_tochter: "Daughter", teen_sohn: "Son", kleinkind: "Baby / little one", oma: "Grandma", opa: "Grandpa",
+      tante: "Aunt", onkel: "Uncle", partnerin: "Partner (she)", partner: "Partner (he)", katze: "Pet" },
+    hintsTitle: "Have you thought of everything?",
+    h: { none: "Enter at least two people.", noAdmin: "Nobody manages the family yet – tick 'Manager' for yourself.",
+      oneAdmin: "Only one person manages – a second one helps when a phone is lost.",
+      childAdmin: n => `${n} is a child – 'Manager' counts only for grown-ups.`,
+      phoneQ: n => `${n} is ${"{a}"} – does ${n} have a phone of their own? Then tick 'own phone'.`,
+      noParents: n => `Whose child is ${n}? Fill in 'Child of …'.`, unknownParent: (n, p) => `'${p}' is ${n}'s parent but is not entered.`,
+      noBirth: n => `Without a birthday the app does not know ${n}'s age (child's seat, the birthday in the calendar).`,
+      badMail: n => `${n}'s Google address does not look right.`, noMail: n => `${n} has no Google address – then without the family calendar in their calendar app. It can come later.`,
+      untisSchool: n => `Untis is ticked for ${n} – what is the school called?`, noHomeName: "A household has no name yet (street or town).",
+      same: n => `Two people are called '${n}' – please tell them apart, e.g. with the surname.`, unnamed: "A line has details but no name.",
+      allGood: "Everything is there – on to 'What you need'." },
+    organiser: "Who sets up? (your phone)", time: m => `Count on about ${m} minutes when everyone is there.`,
+    plan: { your: (n) => `<b>Your phone (${n})</b> – with Lindenhaus Family. With it you scan the code at the end.`,
+      phone: (n) => `<b>${n}'s phone</b>`, own: "install the app, 'Our family is already on a device', scan your code",
+      google: (l) => `Google yes for ${l}`, untis: (n, s) => `${n}'s Untis code${s ? " (" + s + ")" : ""}: in the Untis app Profile › Sharing › Access via Untis Mobile › Show`,
+      display: (h) => `<b>Family display in the household ${h}</b> – tablet, TV or PC on, in the Wi-Fi, Lindenhaus Family installed ('A display for everyone').`,
+      pin: "<b>A PIN for the grown-ups</b> – it keeps personal things safe on the display.",
+      wifi: "<b>All devices in the same home Wi-Fi</b> – so one device finds the other when scanning.",
+      noApp: (l, n) => `<b>No app: ${l}</b> – ${n > 1 ? "they belong, they need nothing" : "belongs, needs nothing"}.`,
+      cal: "<b>Family calendars:</b> the app makes them on a manager's phone – allow Google once there.",
+      take: "<b>Existing calendars:</b> everyone takes theirs over once on their own phone.",
+      starter: "<b>Starter kit:</b> after the setup 'Set everything up for us' – shown first, then one tap.",
+      later: "Whoever is missing on the setup day gets an invitation – nothing waits for it." },
+    printPlan: "Print the list", codeLead: "Scan the code in Lindenhaus Family – the family appears on the board, you check it and take it over with one tap. Filled in on a phone? Save the code as a picture and open it on another screen – or print it.",
+    codeSteps: ["In the app: Settings › Family › 'The whole family at once'.", "'The code from the setup page' – scan the code (several: one after the other).",
+      "Check, take over – then the app guides you through the rest."],
+    part: (i, n) => n > 1 ? `Part ${i} of ${n}` : "Your family code", save: "Save as a picture", printCode: "Print the code",
+    codeEmpty: "No code yet – enter the family first.", leave: "Your entries will be lost – leave anyway?",
+    years: n => `${n} years old`,
+  },
+};
+
+let L = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let uid = 0;
+const person = () => ({ id: ++uid, name: "", birth: "", role: "", parents: "", google: "", admin: false, phone: false, noApp: false, untis: false, school: "", cls: "" });
+const home = () => ({ id: ++uid, name: "", town: "", display: false, people: [person(), person()] });
+const S = { homes: [home()], organiser: "" };
+let touched = false;
+
+// ---- who is who ----
+function age(p) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth); if (!m) return null;
+  const now = new Date(), b = new Date(+m[1], +m[2] - 1, +m[3]);
+  if (b > now) return null;
+  let a = now.getFullYear() - b.getFullYear(); if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) a--; return a;
+}
+const parentsOf = p => p.parents.split(/\s*(?:,|;|&|\+|\/|\bund\b|\band\b)\s*/i).map(s => s.trim()).filter(Boolean).slice(0, 2);
+function isChild(p) { const a = age(p); if (a !== null) return a < 18; return ["teen_tochter", "teen_sohn", "kleinkind"].includes(p.role) || parentsOf(p).length > 0; }
+const isPet = p => p.role === "katze";
+const everyone = () => S.homes.flatMap(h => h.people.map(p => ({ p, h }))).filter(x => x.p.name.trim());
+const first = s => s.trim().split(/\s+/)[0].toLowerCase();
+function find(name) { const n = name.trim().toLowerCase(); return everyone().find(x => x.p.name.trim().toLowerCase() === n || first(x.p.name) === n); }
+const mailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+// on whose phone a Google says yes: a child without a phone of its own on a parent's (the manager first, the same home next), else its own
+function holder(x) {
+  const { p, h } = x;
+  if (!isChild(p) || p.phone) return p.name.trim();
+  const ps = parentsOf(p).map(find).filter(y => y && !isChild(y.p) && !y.p.noApp);
+  const pick = ps.find(y => y.p.admin) || ps.find(y => y.h === h) || ps[0];
+  return pick ? pick.p.name.trim() : p.name.trim();
+}
+
+// ---- the page's words ----
+function words() {
+  const t = T[L];
+  document.documentElement.lang = L;
+  $("l-de").classList.toggle("on", L === "de"); $("l-en").classList.toggle("on", L === "en");
+  for (const k of ["title", "sub", "privacy", "start", "whole", "country", "region", "newCal", "takeCal", "starter", "hintsTitle", "organiser", "printPlan", "codeLead", "printCode"])
+    if ($("t-" + k)) $("t-" + k).innerHTML = t[k];
+  $("t-next2").textContent = t.next; $("t-next3").textContent = t.next; $("addHome").textContent = t.addHome;
+  $("printPlan").textContent = t.printPlan; $("printCode").textContent = t.printCode;
+  $("t-steps").innerHTML = t.steps.map(s => `<li><span>${s}</span></li>`).join("");
+  $("t-codeSteps").innerHTML = t.codeSteps.map(s => `<li><span>${s}</span></li>`).join("");
+  $("tabs").innerHTML = t.tabs.map((s, i) => `<button data-go="${i + 1}"><b>${i + 1}</b>${s}</button>`).join("");
+  countries();
+  scene(cur, true);
+}
+
+// every country, in the page's language (the browser knows their names)
+const CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
+function countries() {
+  const sel = $("country"), was = sel.value || (navigator.language.split("-")[1] || "").toUpperCase();
+  let names; try { names = new Intl.DisplayNames([L], { type: "region" }); } catch (e) { names = { of: c => c }; }
+  const list = CODES.map(c => [c, names.of(c) || c]).sort((a, b) => a[1].localeCompare(b[1], L));
+  sel.innerHTML = `<option value="">–</option>` + list.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("");
+  sel.value = CODES.includes(was) ? was : "";
+}
+
+// ---- the households and people ----
+function renderHomes() {
+  const t = T[L];
+  $("homes").innerHTML = S.homes.map((h, hi) => `
+    <div class="card home" data-h="${h.id}">
+      <div class="row"><h3 class="grow">${t.home} ${hi + 1}</h3>${S.homes.length > 1 ? `<button class="x noprint" data-rmh="${h.id}" aria-label="${t.remove}">✕</button>` : ""}</div>
+      <div class="grid" style="margin-top:8px">
+        <label class="f"><span>${t.homeName}</span><input type="text" maxlength="40" data-k="name" value="${esc(h.name)}"></label>
+        <label class="f"><span>${t.town}</span><input type="text" maxlength="60" data-k="town" value="${esc(h.town)}"></label>
+      </div>
+      <div class="ticks" style="margin-top:10px"><label class="t"><input type="checkbox" data-k="display" ${h.display ? "checked" : ""}><span>${t.display}</span></label></div>
+      ${h.people.map(p => `
+        <div class="person" data-p="${p.id}">
+          <div class="top">
+            <label class="f"><span>${t.name}</span><input type="text" maxlength="60" data-k="name" value="${esc(p.name)}" autocomplete="off"></label>
+            <label class="f"><span>${t.birth}</span><input type="date" data-k="birth" value="${esc(p.birth)}"></label>
+            <label class="f"><span>${t.role}</span><select data-k="role">${Object.entries(t.roles).map(([v, n]) => `<option value="${v}" ${p.role === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+          </div>
+          <div class="mid">
+            <label class="f"><span>${t.parents}</span><input type="text" maxlength="80" list="names" data-k="parents" value="${esc(p.parents)}"></label>
+            <label class="f"><span>${t.google}</span><input type="email" maxlength="120" data-k="google" value="${esc(p.google)}" autocomplete="off"></label>
+          </div>
+          <div class="ticks">
+            <label class="t"><input type="checkbox" data-k="admin" ${p.admin ? "checked" : ""}><span>${t.admin}</span></label>
+            <label class="t"><input type="checkbox" data-k="phone" ${p.phone ? "checked" : ""}><span>${t.phone}</span></label>
+            <label class="t"><input type="checkbox" data-k="noApp" ${p.noApp ? "checked" : ""}><span>${t.noApp}</span></label>
+            <label class="t"><input type="checkbox" data-k="untis" ${p.untis ? "checked" : ""}><span>${t.untis}</span></label>
+          </div>
+          <div class="bot" data-school>
+            <label class="f"><span>${t.school}</span><input type="text" maxlength="60" data-k="school" value="${esc(p.school)}"></label>
+            <label class="f"><span>${t.cls}</span><input type="text" maxlength="10" data-k="cls" value="${esc(p.cls)}"></label>
+          </div>
+          ${h.people.length > 1 ? `<div class="row noprint" style="margin-top:6px"><span class="grow dim" data-age></span><button class="x" data-rmp="${p.id}" aria-label="${t.remove}">✕</button></div>` : `<p class="dim" data-age></p>`}
+        </div>`).join("")}
+      <p class="noprint" style="margin-top:10px"><button class="pill" data-addp="${h.id}">${t.addPerson}</button></p>
+    </div>`).join("");
+  refresh();
+}
+
+function where(el) {
+  const pe = el.closest("[data-p]"), he = el.closest("[data-h]");
+  const h = he && S.homes.find(x => x.id === +he.dataset.h);
+  const p = pe && h && h.people.find(x => x.id === +pe.dataset.p);
+  return { h, p };
+}
+document.addEventListener("input", e => {
+  const el = e.target, k = el.dataset && el.dataset.k; if (!k) return;
+  const { h, p } = where(el); const obj = p || h; if (!obj) return;
+  obj[k] = el.type === "checkbox" ? el.checked : el.value;
+  touched = true; refreshSoon();
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "organiser") S.organiser = e.target.value;
+  if (["country", "region", "newCal", "takeCal", "starter", "organiser"].includes(e.target.id)) { touched = true; refreshSoon(); }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) return go(+b.dataset.go);
+  if (b.id === "addHome") { S.homes.push(home()); renderHomes(); return; }
+  if (b.dataset.addp) { const h = S.homes.find(x => x.id === +b.dataset.addp); h.people.push(person()); renderHomes(); return; }
+  if (b.dataset.rmh) { S.homes = S.homes.filter(x => x.id !== +b.dataset.rmh); renderHomes(); return; }
+  if (b.dataset.rmp) { for (const h of S.homes) h.people = h.people.filter(x => x.id !== +b.dataset.rmp); renderHomes(); return; }
+  if (b.id === "l-de" || b.id === "l-en") { L = b.id.slice(2); words(); renderHomes(); go(step); return; }
+  if (b.id === "printPlan") return printOnly(["s3"]);
+  if (b.id === "printCode") return printOnly(["s4"]);
+});
+function printOnly(ids) {
+  document.querySelectorAll("section.step").forEach(s => s.classList.toggle("print", ids.includes(s.id)));
+  document.body.classList.add("printing"); window.print();
+}
+window.addEventListener("afterprint", () => document.body.classList.remove("printing"));
+window.addEventListener("beforeunload", e => { if (touched) { e.preventDefault(); e.returnValue = T[L].leave; return T[L].leave; } });
+
+// ---- thinking along ----
+function hints() {
+  const t = T[L], h = t.h, out = [];
+  const all = everyone(), people = all.filter(x => !isPet(x.p));
+  if (all.length < 2) out.push(["warn", h.none]);
+  for (const hm of S.homes) {
+    if (!hm.name.trim() && !hm.town.trim() && hm.people.some(p => p.name.trim())) out.push(["warn", h.noHomeName]);
+    for (const p of hm.people) if (!p.name.trim() && (p.birth || p.google || p.parents || p.school)) out.push(["warn", h.unnamed]);
+  }
+  const admins = people.filter(x => x.p.admin && !isChild(x.p));
+  if (people.length && !admins.length) out.push(["warn", h.noAdmin]); else if (admins.length === 1 && people.length > 2) out.push(["info", h.oneAdmin]);
+  const seen = new Set();
+  for (const x of all) {
+    const p = x.p, n = esc(p.name.trim()), key = p.name.trim().toLowerCase();
+    if (seen.has(key)) out.push(["warn", h.same(n)]); seen.add(key);
+    if (isPet(p)) continue;
+    if (p.admin && isChild(p)) out.push(["warn", h.childAdmin(n)]);
+    if (!p.birth && !p.noApp) out.push(["info", h.noBirth(n)]);
+    const a = age(p);
+    if (isChild(p) && a !== null && a >= 10 && !p.phone) out.push(["info", h.phoneQ(n).replace("{a}", t.years(a))]);
+    if (isChild(p) && !parentsOf(p).length) out.push(["warn", h.noParents(n)]);
+    for (const q of parentsOf(p)) if (!find(q)) out.push(["warn", h.unknownParent(n, esc(q))]);
+    if (p.google.trim() && !mailOk(p.google)) out.push(["warn", h.badMail(n)]);
+    if (!p.google.trim() && !isChild(p) && !p.noApp) out.push(["info", h.noMail(n)]);
+    if (p.untis && !p.school.trim()) out.push(["warn", h.untisSchool(n)]);
+  }
+  return out;
+}
+
+// ---- what you need on the setup day ----
+function plan() {
+  const t = T[L], P = t.plan, all = everyone().filter(x => !isPet(x.p)), items = [];
+  const grown = all.filter(x => !isChild(x.p) && !x.p.noApp);
+  const sel = $("organiser"), was = S.organiser;
+  sel.innerHTML = grown.map(x => `<option ${x.p.name.trim() === was ? "selected" : ""}>${esc(x.p.name.trim())}</option>`).join("");
+  if (!grown.some(x => x.p.name.trim() === was)) S.organiser = (grown.find(x => x.p.admin) || grown[0] || { p: { name: "" } }).p.name.trim();
+  sel.value = S.organiser; const me = S.organiser;
+  if (me) items.push(["📱", P.your(esc(me))]);
+  // each phone: whose Googles say yes there, who installs the app there
+  const phones = new Map();
+  const add = (owner, what) => { if (!phones.has(owner)) phones.set(owner, []); phones.get(owner).push(what); };
+  const byHolder = new Map();
+  for (const x of all) if (x.p.google.trim() && mailOk(x.p.google) && !x.p.noApp) { const hd = holder(x); if (!byHolder.has(hd)) byHolder.set(hd, []); byHolder.get(hd).push(x.p.name.trim()); }
+  for (const x of all) if (x.p.phone && !x.p.noApp && x.p.name.trim() !== me) add(x.p.name.trim(), P.own);
+  for (const [hd, names] of byHolder) add(hd, P.google(names.map(esc).join(", ")));
+  for (const x of all) if (x.p.untis) add(x.p.phone ? x.p.name.trim() : holder(x), P.untis(esc(x.p.name.trim()), esc(x.p.school.trim())));
+  if (phones.has(me)) { items[0][1] += "<br>" + phones.get(me).join("<br>"); phones.delete(me); }
+  for (const [owner, what] of phones) items.push(["📱", P.phone(esc(owner)) + "<br>" + what.join("<br>")]);
+  const displays = S.homes.filter(h => h.display);
+  for (const h of displays) items.push(["📺", P.display(esc(h.name.trim() || h.town.trim() || "?"))]);
+  if (displays.length) items.push(["🔢", P.pin]);
+  items.push(["📶", P.wifi]);
+  const noApp = all.filter(x => x.p.noApp).map(x => esc(x.p.name.trim()));
+  if (noApp.length) items.push(["🙂", P.noApp(noApp.join(", "), noApp.length)]);
+  if ($("newCal").checked) items.push(["📅", P.cal]);
+  if ($("takeCal").checked) items.push(["🗓", P.take]);
+  if ($("starter").checked) items.push(["🎁", P.starter]);
+  items.push(["💌", P.later]);
+  $("plan").innerHTML = items.map(([ic, s]) => `<li><span class="ic">${ic}</span><label><input type="checkbox"><span>${s}</span></label></li>`).join("");
+  const minutes = 5 + 2 * (phones.size + 1) + 2 * displays.length + all.filter(x => x.p.untis).length;
+  $("t-time").textContent = t.time(Math.max(10, Math.round(minutes / 5) * 5));
+}
+
+// ---- the code: compact JSON → deflate-raw → base64url, in parts the app joins (logic/FamilyCode.kt) ----
+function data() {
+  const f = { c: $("country").value, r: $("region").value.trim(), n: $("newCal").checked ? 1 : 0, t: $("takeCal").checked ? 1 : 0, s: $("starter").checked ? 1 : 0 };
+  const h = S.homes.map(hm => {
+    const o = { n: hm.name.trim() }; if (hm.town.trim()) o.o = hm.town.trim(); if (hm.display) o.d = 1;
+    o.p = hm.people.filter(p => p.name.trim()).map(p => {
+      const q = { n: p.name.trim() };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(p.birth)) q.b = p.birth;
+      if (p.role) q.r = p.role;
+      const k = parentsOf(p); if (k.length) q.k = k;
+      if (p.google.trim() && mailOk(p.google) && !isPet(p)) q.e = p.google.trim().toLowerCase();
+      if (p.admin && !isChild(p)) q.a = 1; if (p.phone) q.h = 1; if (p.noApp) q.x = 1; if (p.untis) q.u = 1;
+      if (p.school.trim()) q.s = p.school.trim(); if (p.cls.trim()) q.c = p.cls.trim();
+      return q;
+    });
+    return o;
+  }).filter(o => o.p.length);
+  return { v: 1, f, h };
+}
+async function pack(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  const cs = new CompressionStream("deflate-raw");
+  const out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer());
+  let s = ""; for (const b of out) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+const PART = 1100;
+async function codes() {
+  const t = T[L], d = data();
+  const box = $("codes");
+  if (!d.h.reduce((n, h) => n + h.p.length, 0)) { box.innerHTML = `<p class="dim">${t.codeEmpty}</p>`; return; }
+  const s = await pack(d);
+  const n = Math.ceil(s.length / PART);
+  const texts = n === 1 ? ["LHF1:" + s] : Array.from({ length: n }, (_, i) => `LHF1:${i + 1}/${n}:` + s.slice(i * PART, (i + 1) * PART));
+  box.innerHTML = texts.map((txt, i) => {
+    const qr = qrcode(0, "L"); qr.addData(txt, "Byte"); qr.make();
+    const url = qr.createDataURL(8, 4);
+    return `<div class="code"><img src="${url}" alt="${t.part(i + 1, n)}"><div class="cap">${t.part(i + 1, n)}</div>
+      <a class="noprint" href="${url}" download="lindenhaus-family-${i + 1}.gif">${t.save}</a></div>`;
+  }).join("");
+  const hs = hints().filter(([k]) => k === "warn");
+  $("codeHints").innerHTML = hs.map(([k, s]) => `<li>${s}</li>`).join("");
+}
+
+let timer = 0;
+function refreshSoon() { clearTimeout(timer); timer = setTimeout(refresh, 250); }
+function refresh() {
+  const t = T[L];
+  $("names").innerHTML = everyone().map(x => `<option value="${esc(x.p.name.trim())}">`).join("");
+  document.querySelectorAll(".person").forEach(el => {
+    const { p } = where(el); const a = p && age(p); const span = el.querySelector("[data-age]");
+    if (span) span.textContent = a !== null && a !== undefined && p.name.trim() ? `${p.name.trim()} · ${t.years(a)}` : "";
+    const g = el.querySelector('[data-k="google"]'); if (g) g.classList.toggle("bad", !!p.google.trim() && !mailOk(p.google));
+    const sc = el.querySelector("[data-school]"); if (sc) sc.style.display = (isChild(p) || p.untis || p.school || p.cls) && !isPet(p) ? "" : "none";
+  });
+  const hs = hints();
+  $("hints").innerHTML = (hs.length ? hs : [["ok", t.h.allGood]]).map(([k, s]) => `<li class="${k === "warn" ? "" : k}">${s}</li>`).join("");
+  plan();
+  if (step === 4) codes();
+}
+
+// ---- the steps and the film ----
+let step = 1;
+function go(n) {
+  step = n;
+  document.querySelectorAll("section.step").forEach((s, i) => s.classList.toggle("on", i + 1 === n));
+  document.querySelectorAll("#tabs button").forEach((b, i) => b.classList.toggle("on", i + 1 === n));
+  if (n === 3) plan();
+  if (n === 4) codes();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+let cur = 0, film = 0;
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function scene(i, quiet) {
+  cur = i;
+  document.querySelectorAll(".scene").forEach((g, k) => {
+    const on = k === i; g.classList.toggle("on", on);
+    // restart the scene's own motion
+    if (on && !quiet) g.querySelectorAll(".fill,.slide,.pop").forEach(el => { el.style.animation = "none"; el.getBoundingClientRect(); el.style.animation = ""; });
+  });
+  $("cap").textContent = T[L].scenes[i];
+  $("dots").innerHTML = T[L].scenes.map((_, k) => `<button class="${k === i ? "on" : ""}" data-scene="${k}" aria-label="${k + 1}"></button>`).join("");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-scene]"); if (b) { scene(+b.dataset.scene); restartFilm(); } });
+function restartFilm() { clearInterval(film); if (!still) film = setInterval(() => { if (step === 1 && !document.hidden) scene((cur + 1) % 6); }, 3600); }
+
+words(); renderHomes(); go(1); scene(0); restartFilm();
+</script>
+</body>
+</html>
