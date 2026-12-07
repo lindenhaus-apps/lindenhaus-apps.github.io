@@ -556,11 +556,35 @@ function data() {
   }).filter(o => o.p.length);
   return { v: 1, f, h };
 }
+// Every browser gives the same code: deflate-raw where the browser has it (Chrome 103+, Safari 16.4+, Firefox 113+); else its "deflate"
+// (zlib) without the 2-byte head and the 4-byte checksum – the same raw stream; else stored blocks (raw deflate without compression,
+// a longer code in more parts). The app's inflate (logic/Inflate.kt) reads all three.
+async function squeeze(bytes, format) {
+  const cs = new CompressionStream(format);
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer());
+}
+function stored(bytes) {
+  const n = Math.max(1, Math.ceil(bytes.length / 65535)), out = new Uint8Array(bytes.length + 5 * n);
+  let o = 0;
+  for (let i = 0; i < n; i++) {
+    const part = bytes.subarray(i * 65535, (i + 1) * 65535), len = part.length;
+    out[o++] = i === n - 1 ? 1 : 0;
+    out[o++] = len & 255; out[o++] = len >> 8; out[o++] = ~len & 255; out[o++] = (~len >> 8) & 255;
+    out.set(part, o); o += len;
+  }
+  return out;
+}
+async function deflateRaw(bytes) {
+  if (typeof CompressionStream === "function") {
+    try { return await squeeze(bytes, "deflate-raw"); } catch (e) {}
+    try { const z = await squeeze(bytes, "deflate"); return z.subarray(2, z.length - 4); } catch (e) {}
+  }
+  return stored(bytes);
+}
 async function pack(obj) {
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  const cs = new CompressionStream("deflate-raw");
-  const out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer());
-  let s = ""; for (const b of out) s += String.fromCharCode(b);
+  const out = await deflateRaw(bytes);
+  let s = ""; for (let i = 0; i < out.length; i++) s += String.fromCharCode(out[i]);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const PART = 1100;
