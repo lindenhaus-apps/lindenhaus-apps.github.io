@@ -52,6 +52,17 @@ MONTHS = 6          # monthly most-read lists that name candidates
 RECENT = 7          # daily most-read lists that name candidates (their first 500)
 PER_LIST = 1000     # (the lists' own length)
 FAMOUS = 40         # a book in this many Wikipedias is a candidate in each of them
+# ⏱ A run always ends in time and keeps what it learned (15 Dec 2026: the first run, with nothing remembered, asked Wikidata about
+# ~200,000 titles and ran into the job's limit, and a cut-off job saves nothing). Asking stops at ASK_MIN, counting at COUNT_MIN
+# (minutes after the start); what was not asked is asked by the next run, the big languages come first, so each day fills the gaps.
+START = time.time()
+ASK_MIN = float(os.environ.get("BOOK_ASK_MIN", "70"))
+COUNT_MIN = float(os.environ.get("BOOK_COUNT_MIN", "120"))
+END_MIN = float(os.environ.get("BOOK_END_MIN", "150"))
+
+
+def minutes():
+    return (time.time() - START) / 60
 # Books: literary work, written work, novel, book, book series, novel series, comics, comic book series, graphic novel, manga, light novel
 BOOKS = "wd:Q7725634 wd:Q47461344 wd:Q8261 wd:Q571 wd:Q277759 wd:Q1667921 wd:Q1004 wd:Q14406742 wd:Q725377 wd:Q21198342 wd:Q747381"
 # Never in the charts: scriptures and religious texts, texts that are themselves history's crimes, songs and music (a carol is no book)
@@ -146,6 +157,8 @@ def classify(pairs, cache):
             todo[lang].append(title)
     for lang, titles in todo.items():
         for i in range(0, len(titles), BATCH):
+            if minutes() > ASK_MIN:
+                break             # (time's up – the rest is asked by the next run)
             batch = titles[i:i + BATCH]
             q = f"""
                 SELECT ?t ?item WHERE {{
@@ -220,6 +233,8 @@ def facts(qids, cache):
     now = time.time()
     todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400 or "films" not in cache[q]]
     for i in range(0, len(todo), 60):
+        if minutes() > END_MIN:
+            break                 # (the rest next run)
         batch = todo[i:i + 60]
         q = f"""
             SELECT ?item ?author ?date ?genre ?ol WHERE {{
@@ -334,7 +349,9 @@ def famous(lang):
 
 
 def readers(lang, title, start, end):
-    """[title]'s readers on phones in [lang] from [start] to [end] (YYYYMMDD)."""
+    """[title]'s readers on phones in [lang] from [start] to [end] (YYYYMMDD) – 0 once counting time is up."""
+    if minutes() > COUNT_MIN:
+        return 0
     art = urllib.parse.quote(title.replace(" ", "_"), safe="")
     doc = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{lang}.wikipedia.org/mobile-web/user/{art}/daily/{start}00/{end}00",
               tries=2)
@@ -360,6 +377,9 @@ def main():
     start, end = f"{days[-1]:%Y%m%d}", f"{days[0]:%Y%m%d}"
     by_lang = {}
     for lang in COUNT_LANGS:
+        if minutes() > COUNT_MIN:
+            print(f"{lang}: not counted this time ({minutes():.0f} min)")
+            continue
         names = candidates(lang, today)
         books = {t: q for (l, t), q in classify([(lang, t) for t in names], classes).items() if q and not NOT_TITLES.match(t)}
         for t, q in famous(lang).items():
@@ -374,7 +394,7 @@ def main():
             for (t, q), n in zip(books.items(), pool.map(lambda tq: readers(lang, tq[0], start, end), books.items())):
                 tally[q] += n
         by_lang[lang] = tally
-        print(f"{lang}: {len(names)} names, {len(books)} books, read {sum(tally.values())} times")
+        print(f"{lang}: {len(names)} names, {len(books)} books, read {sum(tally.values())} times ({minutes():.0f} min)", flush=True)
 
     # a country: its languages' readers, plus five times what stood in that very country's own lists this week
     per_country = {}
@@ -399,6 +419,8 @@ def main():
     facts(top_ids, book_facts)
     for qid in top_ids:
         f = book_facts.get(qid)
+        if minutes() > END_MIN:
+            break
         if f is not None and f.get("cover", "") == "":
             f["cover"] = cover(f)
             time.sleep(0.3)

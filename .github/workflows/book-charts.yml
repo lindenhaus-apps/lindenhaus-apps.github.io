@@ -24,13 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: What Wikidata answered before
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: tools/lists/.book-cache
           key: book-cache-${{ github.run_id }}
           restore-keys: book-cache-
       - name: The week's most-read books, per country, Europe and the world
         run: python3 tools/lists/make_book_charts.py family/books tools/lists/.book-cache
+      # kept even when the run went wrong – what Wikidata answered is never asked twice (15 Dec 2026)
+      - name: Keep what Wikidata answered
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: tools/lists/.book-cache
+          key: book-cache-${{ github.run_id }}
       - name: On the shelf
         run: |
           git config user.name "github-actions[bot]"
