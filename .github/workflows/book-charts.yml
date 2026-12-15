@@ -1,0 +1,42 @@
+# 📚 Top Paws – the book charts of Lindenhaus Family's reading corner (Nathan, 15 Dec 2026: "are there any book charts … for the country
+# the persons live in and maybe an international, like europe wide, us wide, worldwide?"). Once a day: what people in each country read
+# about on Wikipedia (phones, the last seven days), kept to books by Wikidata, one small file per country, EU and WORLD in family/books/
+# (tools/lists/make_book_charts.py). Wikidata's answers are kept between runs (the cache), so a day asks only what is new. Nothing about
+# anybody comes here; builds in this public project cost nothing. A job of its own – the player's chart job (charts.yml) is not touched.
+name: Book charts
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book-charts
+  cancel-in-progress: false
+
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: What Wikidata answered before
+        uses: actions/cache@v4
+        with:
+          path: tools/lists/.book-cache
+          key: book-cache-${{ github.run_id }}
+          restore-keys: book-cache-
+      - name: The week's most-read books, per country, Europe and the world
+        run: python3 tools/lists/make_book_charts.py family/books tools/lists/.book-cache
+      - name: On the shelf
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add family/books
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Top Paws – book charts for Lindenhaus Family ($(date -u +%F))"
+          git pull -q --rebase origin main || git pull -q --rebase origin master
+          git push -q
