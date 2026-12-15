@@ -56,9 +56,14 @@ FAMOUS = 40         # a book in this many Wikipedias is a candidate in each of t
 # ~200,000 titles and ran into the job's limit, and a cut-off job saves nothing). Asking stops at ASK_MIN, counting at COUNT_MIN
 # (minutes after the start); what was not asked is asked by the next run, the big languages come first, so each day fills the gaps.
 START = time.time()
-ASK_MIN = float(os.environ.get("BOOK_ASK_MIN", "70"))
-COUNT_MIN = float(os.environ.get("BOOK_COUNT_MIN", "120"))
-END_MIN = float(os.environ.get("BOOK_END_MIN", "150"))
+# The second run (15 Dec) showed the order matters as much as the limits: counting ran to 123 min, the countries took the rest, and
+# the facts (names, films) got no minute at all. So each step has its own slot: asking until 60, counting until 90, the countries'
+# own lists until 105, the facts (best-placed books first) until 145, the covers until 155 – the job's limit is 170.
+ASK_MIN = float(os.environ.get("BOOK_ASK_MIN", "60"))
+COUNT_MIN = float(os.environ.get("BOOK_COUNT_MIN", "90"))
+COUNTRY_MIN = float(os.environ.get("BOOK_COUNTRY_MIN", "105"))
+FACTS_MIN = float(os.environ.get("BOOK_FACTS_MIN", "145"))
+END_MIN = float(os.environ.get("BOOK_END_MIN", "155"))
 
 
 def minutes():
@@ -107,9 +112,9 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def sparql(q):
+def sparql(q, tries=3):
     doc = get("https://query.wikidata.org/sparql", accept="application/sparql-results+json",
-              data=urllib.parse.urlencode({"query": q}).encode("utf-8"))
+              data=urllib.parse.urlencode({"query": q}).encode("utf-8"), tries=tries)
     if doc is None:
         return None
     return [{k: v.get("value", "") for k, v in b.items()} for b in doc.get("results", {}).get("bindings", [])]
@@ -184,18 +189,27 @@ FILM_KINDS = {"Q11424": "film", "Q202866": "film", "Q29168811": "film", "Q506240
 
 
 def films_of(batch, got):
-    """Each book's films (at most three): the film it was written after first, then its adaptations, newest first."""
-    q = f"""
-        SELECT ?item ?film ?t ?date ?dir WHERE {{
-          VALUES ?item {{ {" ".join("wd:" + x for x in batch)} }}
-          VALUES ?t {{ {" ".join("wd:" + k for k in FILM_KINDS)} }}
-          {{ ?film wdt:P144 ?item . BIND("of" AS ?dir) }} UNION {{ ?item wdt:P144 ?film . BIND("from" AS ?dir) }}
-          ?film wdt:P31 ?t .
-          OPTIONAL {{ ?film wdt:P577 ?date . }}
-        }}"""
-    rows = sparql(q)
-    if rows is None:
-        return False
+    """Each book's films (at most three): the film it was written after first, then its adaptations, newest first.
+    Two plain questions (the adaptations: P144 on the film; the film a book was written after: P144 on the book) – one question
+    with a UNION gave nothing in the second run (15 Dec 2026), and a failure now stands in the log."""
+    items = " ".join("wd:" + x for x in batch)
+    kinds = " ".join("wd:" + k for k in FILM_KINDS)
+    rows = []
+    for way, link in (("of", "?film wdt:P144 ?item ."), ("from", "?item wdt:P144 ?film .")):
+        q = f"""
+            SELECT ?item ?film ?t ?date WHERE {{
+              VALUES ?item {{ {items} }}
+              {link}
+              ?film wdt:P31 ?t . VALUES ?t {{ {kinds} }}
+              OPTIONAL {{ ?film wdt:P577 ?date . }}
+            }}"""
+        part = sparql(q, tries=2)
+        if part is None:
+            print(f"  films ({way}): Wikidata did not answer – asked again next run", flush=True)
+            return False
+        for r in part:
+            r["dir"] = way
+        rows += part
     found = {}
     for r in rows:
         qid = r["item"].rsplit("/", 1)[-1]
@@ -232,8 +246,10 @@ def facts(qids, cache):
     """Names, author, year, kids' book, Open Library id – for the books that made a chart (kept between runs for a week)."""
     now = time.time()
     todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400 or "films" not in cache[q]]
+    asked = 0
     for i in range(0, len(todo), 60):
-        if minutes() > END_MIN:
+        if minutes() > FACTS_MIN:
+            print(f"facts: time's up after {asked} of {len(todo)} – the rest next run", flush=True)
             break                 # (the rest next run)
         batch = todo[i:i + 60]
         q = f"""
@@ -279,7 +295,10 @@ def facts(qids, cache):
             old = cache.get(qid, {})
             f["cover"] = old.get("cover", "")
             cache[qid] = f
+        asked += len(batch)
         time.sleep(1.0)
+    with_films = sum(1 for q in qids if (cache.get(q) or {}).get("films"))
+    print(f"facts: {asked} asked, {with_films} of {len(qids)} books with a film or series ({minutes():.0f} min)", flush=True)
     return cache
 
 
@@ -335,17 +354,47 @@ def candidates(lang, today):
     return names
 
 
-def famous(lang):
-    """The well-known books with an article in [lang] (FAMOUS or more Wikipedias) – classics are read every day without a peak."""
-    q = f"""
-        SELECT ?t ?item WHERE {{
-          ?item wikibase:sitelinks ?n . FILTER(?n >= {FAMOUS})
-          ?item wdt:P31/wdt:P279? ?cls . VALUES ?cls {{ {BOOKS} }}
-          FILTER NOT EXISTS {{ ?item wdt:P31/wdt:P279? ?bad . VALUES ?bad {{ {NOT} }} }}
-          ?a schema:about ?item ; schema:isPartOf <https://{lang}.wikipedia.org/> ; schema:name ?t .
-        }} LIMIT 3000"""
-    rows = sparql(q) or []
-    return {r["t"]: r["item"].rsplit("/", 1)[-1] for r in rows if r.get("t") and r.get("item")}
+def famous_all(cache):
+    """The well-known books (FAMOUS or more Wikipedias) and their article names in each counted language – classics are read every
+    day without a peak. Asked once a week and kept in [cache]: the second run (15 Dec 2026) asked one heavy question per language,
+    Wikidata never answered it, and each language lost four minutes waiting. Now one light question per book class, then the names
+    in batches; a question that fails is asked again next run, the last answer stays meanwhile."""
+    old = cache.get("@famous") or {}
+    if old.get("names") and time.time() - old.get("at", 0) < 7 * 86400:
+        return old["names"]
+    ids = set()
+    for cls in BOOKS.split():
+        rows = sparql(f"""
+            SELECT ?item WHERE {{
+              ?item wdt:P31 {cls} ; wikibase:sitelinks ?n . FILTER(?n >= {FAMOUS})
+            }}""", tries=1)
+        if rows is None:
+            print(f"famous books: no answer for {cls} – the last list stays", flush=True)
+            return old.get("names", {})
+        ids.update(r["item"].rsplit("/", 1)[-1] for r in rows if r.get("item"))
+        time.sleep(0.5)
+    sites = " ".join(f"<https://{l}.wikipedia.org/>" for l in COUNT_LANGS)
+    names = collections.defaultdict(dict)
+    ids = sorted(ids)
+    for i in range(0, len(ids), 150):
+        batch = " ".join("wd:" + x for x in ids[i:i + 150])
+        rows = sparql(f"""
+            SELECT ?item ?t ?site WHERE {{
+              VALUES ?item {{ {batch} }}
+              FILTER NOT EXISTS {{ ?item wdt:P31/wdt:P279? ?bad . VALUES ?bad {{ {NOT} }} }}
+              ?a schema:about ?item ; schema:isPartOf ?site ; schema:name ?t . VALUES ?site {{ {sites} }}
+            }}""", tries=2)
+        if rows is None:
+            print("famous books: the names did not come – the last list stays", flush=True)
+            return old.get("names", {})
+        for r in rows:
+            lang = r.get("site", "").split("//")[-1].split(".")[0]
+            if r.get("t") and lang:
+                names[lang][r["t"]] = r["item"].rsplit("/", 1)[-1]
+        time.sleep(0.5)
+    cache["@famous"] = {"at": time.time(), "names": names}
+    print(f"famous books: {len(ids)} books, asked anew ({minutes():.0f} min)", flush=True)
+    return names
 
 
 def readers(lang, title, start, end):
@@ -376,13 +425,19 @@ def main():
     today = datetime.datetime.utcnow().date()
     start, end = f"{days[-1]:%Y%m%d}", f"{days[0]:%Y%m%d}"
     by_lang = {}
+    well_known = famous_all(classes)
+    json.dump(classes, open(cpath, "w"))
+    # a quick look that the films question works (Pride and Prejudice has several) – one line in every run's log
+    probe = {"Q170583": {"names": {}}}
+    if films_of(["Q170583"], probe):
+        print(f"film check: Pride and Prejudice → {len(probe['Q170583'].get('films', []))} films", flush=True)
     for lang in COUNT_LANGS:
         if minutes() > COUNT_MIN:
             print(f"{lang}: not counted this time ({minutes():.0f} min)")
             continue
         names = candidates(lang, today)
         books = {t: q for (l, t), q in classify([(lang, t) for t in names], classes).items() if q and not NOT_TITLES.match(t)}
-        for t, q in famous(lang).items():
+        for t, q in well_known.get(lang, {}).items():
             if not NOT_TITLES.match(t):
                 books.setdefault(t, q)
                 classes[f"{lang}|{t}"] = q
@@ -398,11 +453,15 @@ def main():
 
     # a country: its languages' readers, plus five times what stood in that very country's own lists this week
     per_country = {}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as pool:     # (one country after the other took 27 minutes in the second run)
+        weeks = dict(zip(COUNTRIES, pool.map(lambda cc: week_of(cc, days, set(COUNTRIES[cc]) | {"en"})
+                                             if minutes() < COUNTRY_MIN else collections.Counter(), COUNTRIES)))
     for cc, langs in COUNTRIES.items():
         tally = collections.Counter()
         for l in langs:
             tally.update(by_lang.get(l, {}))
-        v = week_of(cc, days, set(langs) | {"en"})
+        v = weeks.get(cc) or collections.Counter()
         own = classify(list(v.keys()), classes)
         for p, n in v.items():
             q = own.get(p)
@@ -415,7 +474,12 @@ def main():
     scopes = dict(per_country)
     scopes["EU"] = sum((t for l, t in by_lang.items() if l in EUROPE_LANGS), collections.Counter())
     scopes["WORLD"] = sum(by_lang.values(), collections.Counter())
-    top_ids = sorted({q for t in scopes.values() for q, _ in t.most_common(TOP + 10)})
+    best = {}
+    for t in scopes.values():
+        for place, (q, _) in enumerate(t.most_common(TOP + 10)):
+            best[q] = min(best.get(q, place), place)
+    top_ids = sorted(best, key=lambda q: (best[q], q))      # the best-placed books first – they matter most if time runs out
+    print(f"countries done ({minutes():.0f} min)", flush=True)
     facts(top_ids, book_facts)
     for qid in top_ids:
         f = book_facts.get(qid)

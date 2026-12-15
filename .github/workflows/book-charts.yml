@@ -30,7 +30,7 @@ jobs:
           key: book-cache-${{ github.run_id }}
           restore-keys: book-cache-
       - name: The week's most-read books, per country, Europe and the world
-        run: python3 tools/lists/make_book_charts.py family/books tools/lists/.book-cache
+        run: python3 -u tools/lists/make_book_charts.py family/books tools/lists/.book-cache
       # kept even when the run went wrong – what Wikidata answered is never asked twice (15 Dec 2026)
       - name: Keep what Wikidata answered
         if: always()
