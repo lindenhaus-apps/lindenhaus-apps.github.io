@@ -164,10 +164,61 @@ def classify(pairs, cache):
     return {p: cache.get(f"{p[0]}|{p[1]}") for p in pairs}
 
 
+# 🎬 what counts as "the film": films and series (Wikidata P31) – the book's adaptations (P144 on the film) and, the other way
+# round, the film a book was written after (P144 on the book: novelisations)
+FILM_KINDS = {"Q11424": "film", "Q202866": "film", "Q29168811": "film", "Q506240": "film", "Q24862": "film",
+              "Q5398426": "series", "Q1259759": "series", "Q581714": "series", "Q117467246": "series"}
+
+
+def films_of(batch, got):
+    """Each book's films (at most three): the film it was written after first, then its adaptations, newest first."""
+    q = f"""
+        SELECT ?item ?film ?t ?date ?dir WHERE {{
+          VALUES ?item {{ {" ".join("wd:" + x for x in batch)} }}
+          VALUES ?t {{ {" ".join("wd:" + k for k in FILM_KINDS)} }}
+          {{ ?film wdt:P144 ?item . BIND("of" AS ?dir) }} UNION {{ ?item wdt:P144 ?film . BIND("from" AS ?dir) }}
+          ?film wdt:P31 ?t .
+          OPTIONAL {{ ?film wdt:P577 ?date . }}
+        }}"""
+    rows = sparql(q)
+    if rows is None:
+        return False
+    found = {}
+    for r in rows:
+        qid = r["item"].rsplit("/", 1)[-1]
+        fid = r["film"].rsplit("/", 1)[-1]
+        if qid not in got:
+            continue
+        f = found.setdefault(qid, {}).setdefault(fid, {"id": fid, "kind": FILM_KINDS.get(r["t"].rsplit("/", 1)[-1], "film"),
+                                                         "year": 0, "from": r.get("dir") == "from", "names": {}})
+        d = r.get("date", "")
+        if d[:4].isdigit():
+            y = int(d[:4])
+            f["year"] = y if not f["year"] else min(f["year"], y)
+    picked = {qid: sorted(fs.values(), key=lambda x: (not x["from"], -x["year"]))[:3] for qid, fs in found.items()}
+    ids = sorted({x["id"] for fs in picked.values() for x in fs})
+    if ids:
+        q2 = f"""
+            SELECT ?film ?lab (LANG(?lab) AS ?l) WHERE {{
+              VALUES ?film {{ {" ".join("wd:" + x for x in ids)} }}
+              ?film rdfs:label ?lab . FILTER(LANG(?lab) IN ({", ".join('"' + tag(l) + '"' for l in NAME_LANGS)}))
+            }}"""
+        names = {}
+        for r in sparql(q2) or []:
+            l = "no" if r.get("l") == "nb" else r.get("l", "")
+            names.setdefault(r["film"].rsplit("/", 1)[-1], {})[l] = r["lab"]
+        for fs in picked.values():
+            for x in fs:
+                x["names"] = names.get(x["id"], {})
+    for qid in got:
+        got[qid]["films"] = [x for x in picked.get(qid, []) if x["names"]]
+    return True
+
+
 def facts(qids, cache):
     """Names, author, year, kids' book, Open Library id – for the books that made a chart (kept between runs for a week)."""
     now = time.time()
-    todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400]
+    todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400 or "films" not in cache[q]]
     for i in range(0, len(todo), 60):
         batch = todo[i:i + 60]
         q = f"""
@@ -208,6 +259,7 @@ def facts(qids, cache):
             if qid in got:
                 l = "no" if r.get("l") == "nb" else r.get("l", "")
                 got[qid]["names"][l] = r["lab"]
+        films_of(batch, got)
         for qid, f in got.items():
             old = cache.get(qid, {})
             f["cover"] = old.get("cover", "")
@@ -376,7 +428,7 @@ def main():
             c = f.get("cover", "")
             rows.append({"rank": len(rows) + 1, "id": qid, "names": names, "author": ", ".join(f.get("authors", [])[:2]),
                          "year": f.get("year", 0), "cover": "" if c == "-" else c, "readers": n, "kids": f.get("kids", False),
-                         "was": before.get(qid, 0)})
+                         "was": before.get(qid, 0), **({"films": f["films"]} if f.get("films") else {})})
         doc = {"v": 1, "scope": scope, "week": week, "made": made, "books": rows,
                "source": "Wikimedia pageviews (phones) and Wikidata; covers Open Library / Google Books"}
         json.dump(doc, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
