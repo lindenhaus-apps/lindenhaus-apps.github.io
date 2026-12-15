@@ -75,6 +75,8 @@ NOT = "wd:Q179461 wd:Q1640824 wd:Q9174 wd:Q7366 wd:Q2188189 wd:Q105543609"
 NOT_TITLES = re.compile(r"(?i)^(mein kampf|bible|bibel|quran|koran|torah|tora)\b")
 # Children's and young adult literature (genre): the only ones on a child's seat
 KIDS = {"Q131539", "Q1233720", "Q8275050", "Q4167836"}
+# The facts' version: a book whose facts were asked with an older version is asked again (2: "mul" names, songs two steps up)
+FACTS_V = 2
 
 
 def get(url, accept="application/json", data=None, tries=3, raw=False):
@@ -112,9 +114,21 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def sparql(q, tries=3):
-    doc = get("https://query.wikidata.org/sparql", accept="application/sparql-results+json",
-              data=urllib.parse.urlencode({"query": q}).encode("utf-8"), tries=tries)
+QLEVER_PREFIXES = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+"""
+
+
+def sparql(q, tries=3, qlever=False):
+    """Wikidata's own query service; [qlever]: the University of Freiburg's QLever copy of Wikidata (weekly, very fast on questions
+    over all items – the famous books' classes, which Wikidata's own service never answered on 15 Dec 2026)."""
+    if qlever:
+        doc = get("https://qlever.cs.uni-freiburg.de/api/wikidata?" + urllib.parse.urlencode({"query": QLEVER_PREFIXES + q}),
+                  accept="application/sparql-results+json", tries=tries)
+    else:
+        doc = get("https://query.wikidata.org/sparql", accept="application/sparql-results+json",
+                  data=urllib.parse.urlencode({"query": q}).encode("utf-8"), tries=tries)
     if doc is None:
         return None
     return [{k: v.get("value", "") for k, v in b.items()} for b in doc.get("results", {}).get("bindings", [])]
@@ -197,11 +211,12 @@ def films_of(batch, got):
     rows = []
     for way, link in (("of", "?film wdt:P144 ?item ."), ("from", "?item wdt:P144 ?film .")):
         q = f"""
-            SELECT ?item ?film ?t ?date WHERE {{
+            SELECT ?item ?film ?t ?date ?n WHERE {{
               VALUES ?item {{ {items} }}
               {link}
               ?film wdt:P31 ?t . VALUES ?t {{ {kinds} }}
               OPTIONAL {{ ?film wdt:P577 ?date . }}
+              OPTIONAL {{ ?film wikibase:sitelinks ?n . }}
             }}"""
         part = sparql(q, tries=2)
         if part is None:
@@ -217,18 +232,26 @@ def films_of(batch, got):
         if qid not in got:
             continue
         f = found.setdefault(qid, {}).setdefault(fid, {"id": fid, "kind": FILM_KINDS.get(r["t"].rsplit("/", 1)[-1], "film"),
-                                                         "year": 0, "from": r.get("dir") == "from", "names": {}})
+                                                         "year": 0, "from": r.get("dir") == "from", "names": {}, "n": 0})
+        if str(r.get("n", "")).isdigit():
+            f["n"] = max(f["n"], int(r["n"]))
         d = r.get("date", "")
         if d[:4].isdigit():
             y = int(d[:4])
             f["year"] = y if not f["year"] else min(f["year"], y)
-    picked = {qid: sorted(fs.values(), key=lambda x: (not x["from"], -x["year"]))[:3] for qid, fs in found.items()}
+    # the film the book came from first, then the adaptations people know (in the most Wikipedias – Pride and Prejudice 2005
+    # before Fire Island, the Harry Potter series before a fan film), newest first among equals; one with an article in fewer
+    # than two Wikipedias (a fan film, a loose take) is left out
+    def pick(fs):
+        fs = sorted(fs.values(), key=lambda x: (not x["from"], -x["n"], -x["year"]))
+        return [x for x in fs if x["from"] or x["n"] >= 2][:3]
+    picked = {qid: pick(fs) for qid, fs in found.items()}
     ids = sorted({x["id"] for fs in picked.values() for x in fs})
     if ids:
         q2 = f"""
             SELECT ?film ?lab (LANG(?lab) AS ?l) WHERE {{
               VALUES ?film {{ {" ".join("wd:" + x for x in ids)} }}
-              ?film rdfs:label ?lab . FILTER(LANG(?lab) IN ({", ".join('"' + tag(l) + '"' for l in NAME_LANGS)}))
+              ?film rdfs:label ?lab . FILTER(LANG(?lab) IN ({", ".join('"' + tag(l) + '"' for l in NAME_LANGS + ["mul"])}))
             }}"""
         names = {}
         for r in sparql(q2) or []:
@@ -238,14 +261,14 @@ def films_of(batch, got):
             for x in fs:
                 x["names"] = names.get(x["id"], {})
     for qid in got:
-        got[qid]["films"] = [x for x in picked.get(qid, []) if x["names"]]
+        got[qid]["films"] = [{k: v for k, v in x.items() if k != "n"} for x in picked.get(qid, []) if x["names"]]
     return True
 
 
 def facts(qids, cache):
     """Names, author, year, kids' book, Open Library id – for the books that made a chart (kept between runs for a week)."""
     now = time.time()
-    todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400 or "films" not in cache[q]]
+    todo = [q for q in qids if not cache.get(q) or now - cache[q].get("at", 0) > 7 * 86400 or cache[q].get("fv") != FACTS_V]
     asked = 0
     for i in range(0, len(todo), 60):
         if minutes() > FACTS_MIN:
@@ -253,8 +276,9 @@ def facts(qids, cache):
             break                 # (the rest next run)
         batch = todo[i:i + 60]
         q = f"""
-            SELECT ?item ?author ?date ?genre ?ol WHERE {{
+            SELECT ?item ?author ?date ?genre ?ol ?bad WHERE {{
               VALUES ?item {{ {" ".join("wd:" + x for x in batch)} }}
+              OPTIONAL {{ ?item wdt:P31/wdt:P279?/wdt:P279? ?bad . VALUES ?bad {{ {NOT} }} }}
               OPTIONAL {{ ?item wdt:P50 ?a . ?a rdfs:label ?author . FILTER(LANG(?author) IN ("en", "mul")) }}
               OPTIONAL {{ ?item wdt:P577 ?date . }}
               OPTIONAL {{ ?item wdt:P136 ?genre . }}
@@ -266,7 +290,9 @@ def facts(qids, cache):
         got = {}
         for r in rows:
             qid = r["item"].rsplit("/", 1)[-1]
-            f = got.setdefault(qid, {"names": {}, "authors": [], "year": 0, "kids": False, "ol": "", "at": now})
+            f = got.setdefault(qid, {"names": {}, "authors": [], "year": 0, "kids": False, "ol": "", "at": now, "fv": FACTS_V})
+            if r.get("bad"):
+                f["bad"] = True
             a = r.get("author")
             if a and a not in f["authors"]:
                 f["authors"].append(a)
@@ -283,7 +309,7 @@ def facts(qids, cache):
         q2 = f"""
             SELECT ?item ?lab (LANG(?lab) AS ?l) WHERE {{
               VALUES ?item {{ {" ".join("wd:" + x for x in batch)} }}
-              ?item rdfs:label ?lab . FILTER(LANG(?lab) IN ({", ".join('"' + tag(l) + '"' for l in NAME_LANGS)}))
+              ?item rdfs:label ?lab . FILTER(LANG(?lab) IN ({", ".join('"' + tag(l) + '"' for l in NAME_LANGS + ["mul"])}))
             }}"""
         for r in sparql(q2) or []:
             qid = r["item"].rsplit("/", 1)[-1]
@@ -293,7 +319,7 @@ def facts(qids, cache):
         films_of(batch, got)
         for qid, f in got.items():
             old = cache.get(qid, {})
-            f["cover"] = old.get("cover", "")
+            f["cover"], f["cover_at"] = old.get("cover", ""), old.get("cover_at", 0)
             cache[qid] = f
         asked += len(batch)
         time.sleep(1.0)
@@ -303,20 +329,30 @@ def facts(qids, cache):
 
 
 def cover(f):
-    """A cover: Open Library's (through Wikidata's Open Library id), else Google Books' – once per book."""
-    if f.get("cover") is not None and f.get("cover") != "":
-        return f["cover"]
+    """A cover: Open Library's (Wikidata's Open Library id, else Open Library's search by name and author), else Google Books' –
+    one try each. The third run (15 Dec 2026) spent 115 minutes here: Google answered GitHub's machines "too many" and every book
+    waited three times; Open Library's search comes first since and finds most."""
     ol = f.get("ol", "")
     if ol.endswith("W"):
-        doc = get(f"https://openlibrary.org/works/{ol}.json")
+        doc = get(f"https://openlibrary.org/works/{ol}.json", tries=1)
         ids = [c for c in (doc or {}).get("covers", []) if isinstance(c, int) and c > 0]
         if ids:
             return f"https://covers.openlibrary.org/b/id/{ids[0]}-M.jpg"
-    name = f["names"].get("en") or next(iter(f["names"].values()), "")
+    name = f["names"].get("en") or f["names"].get("mul") or next(iter(f["names"].values()), "")
     if name:
+        args = {"title": name, "limit": 1, "fields": "cover_i"}
+        if f["authors"]:
+            args["author"] = f["authors"][0]
+        doc = get("https://openlibrary.org/search.json?" + urllib.parse.urlencode(args), tries=1)
+        try:
+            c = int(doc["docs"][0]["cover_i"])
+            if c > 0:
+                return f"https://covers.openlibrary.org/b/id/{c}-M.jpg"
+        except Exception:
+            pass
         q = 'intitle:"' + name + '"' + (' inauthor:"' + f["authors"][0] + '"' if f["authors"] else "")
         doc = get("https://www.googleapis.com/books/v1/volumes?" + urllib.parse.urlencode(
-            {"q": q, "maxResults": 1, "printType": "books", "fields": "items(volumeInfo/imageLinks)"}))
+            {"q": q, "maxResults": 1, "printType": "books", "fields": "items(volumeInfo/imageLinks)"}), tries=1)
         try:
             u = doc["items"][0]["volumeInfo"]["imageLinks"]["thumbnail"]
             return u.replace("http://", "https://").replace("&edge=curl", "")
@@ -362,17 +398,24 @@ def famous_all(cache):
     old = cache.get("@famous") or {}
     if old.get("names") and time.time() - old.get("at", 0) < 7 * 86400:
         return old["names"]
-    ids = set()
+    ids, missing = set(old.get("ids", [])), []
     for cls in BOOKS.split():
-        rows = sparql(f"""
+        q = f"""
             SELECT ?item WHERE {{
               ?item wdt:P31 {cls} ; wikibase:sitelinks ?n . FILTER(?n >= {FAMOUS})
-            }}""", tries=1)
+            }}"""
+        rows = sparql(q, tries=1)
         if rows is None:
-            print(f"famous books: no answer for {cls} – the last list stays", flush=True)
-            return old.get("names", {})
+            rows = sparql(q, tries=2, qlever=True)
+        if rows is None:
+            missing.append(cls)
+            continue
         ids.update(r["item"].rsplit("/", 1)[-1] for r in rows if r.get("item"))
         time.sleep(0.5)
+    if missing:
+        print(f"famous books: no answer for {' '.join(missing)} – asked again tomorrow, the other classes are used", flush=True)
+    if not ids:
+        return old.get("names", {})
     sites = " ".join(f"<https://{l}.wikipedia.org/>" for l in COUNT_LANGS)
     names = collections.defaultdict(dict)
     ids = sorted(ids)
@@ -392,7 +435,8 @@ def famous_all(cache):
             if r.get("t") and lang:
                 names[lang][r["t"]] = r["item"].rsplit("/", 1)[-1]
         time.sleep(0.5)
-    cache["@famous"] = {"at": time.time(), "names": names}
+    # a list with a class missing is asked again the next day (six days early), a whole one after a week
+    cache["@famous"] = {"at": time.time() - (6 * 86400 if missing else 0), "names": names, "ids": sorted(ids)}
     print(f"famous books: {len(ids)} books, asked anew ({minutes():.0f} min)", flush=True)
     return names
 
@@ -481,13 +525,33 @@ def main():
     top_ids = sorted(best, key=lambda q: (best[q], q))      # the best-placed books first – they matter most if time runs out
     print(f"countries done ({minutes():.0f} min)", flush=True)
     facts(top_ids, book_facts)
-    for qid in top_ids:
-        f = book_facts.get(qid)
+    shown = []          # the books the files will show (TOP per scope, without what is no book), best-placed first
+    for t in scopes.values():
+        k = 0
+        for q, n in t.most_common(TOP + 10):
+            f = book_facts.get(q, {})
+            if k >= TOP or n <= 0:
+                break
+            if f.get("names") and not f.get("bad"):
+                k += 1
+                if q not in shown:
+                    shown.append(q)
+    shown.sort(key=lambda q: (best.get(q, 99), q))
+    looked = found = 0
+    for qid in shown:
+        f = book_facts[qid]
         if minutes() > END_MIN:
+            print(f"covers: time's up – the rest next run", flush=True)
             break
-        if f is not None and f.get("cover", "") == "":
-            f["cover"] = cover(f)
-            time.sleep(0.3)
+        c = f.get("cover", "")
+        if c == "" or (c == "-" and time.time() - f.get("cover_at", 0) > 7 * 86400):
+            f["cover"], f["cover_at"] = cover(f), time.time()
+            looked += 1
+            found += f["cover"] != "-"
+            time.sleep(0.2)
+    with_cover = sum(1 for q in shown if book_facts[q].get("cover", "-") not in ("", "-"))
+    print(f"covers: {looked} looked for, {found} found – {with_cover} of {len(shown)} shown books have one ({minutes():.0f} min)",
+          flush=True)
     json.dump(book_facts, open(fpath, "w"))
 
     made = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
@@ -509,7 +573,7 @@ def main():
                 break
             f = book_facts.get(qid, {})
             names = f.get("names", {})
-            if not names or n <= 0:
+            if not names or n <= 0 or f.get("bad"):
                 continue
             c = f.get("cover", "")
             rows.append({"rank": len(rows) + 1, "id": qid, "names": names, "author": ", ".join(f.get("authors", [])[:2]),
