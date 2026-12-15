@@ -71,12 +71,16 @@ def minutes():
 # Books: literary work, written work, novel, book, book series, novel series, comics, comic book series, graphic novel, manga, light novel
 BOOKS = "wd:Q7725634 wd:Q47461344 wd:Q8261 wd:Q571 wd:Q277759 wd:Q1667921 wd:Q1004 wd:Q14406742 wd:Q725377 wd:Q21198342 wd:Q747381"
 # Never in the charts: scriptures and religious texts, texts that are themselves history's crimes, songs and music (a carol is no book)
+# Surely a book: the classes above without "written work" – a book that is only a written work and has no author is left out
+# (16 Dec 2026: the QR code, Netflix, a constitution, a newspaper and a video extension stood in the lists as "written works")
+SURE = " ".join(c for c in BOOKS.split() if c != "wd:Q47461344")
 NOT = "wd:Q179461 wd:Q1640824 wd:Q9174 wd:Q7366 wd:Q2188189 wd:Q105543609"
 NOT_TITLES = re.compile(r"(?i)^(mein kampf|bible|bibel|quran|koran|torah|tora)\b")
 # Children's and young adult literature (genre): the only ones on a child's seat
 KIDS = {"Q131539", "Q1233720", "Q8275050", "Q4167836"}
-# The facts' version: a book whose facts were asked with an older version is asked again (2: "mul" names, songs two steps up)
-FACTS_V = 2
+# The facts' version: a book whose facts were asked with an older version is asked again (2: "mul" names, songs two steps up;
+# 3: only sure books, the films of a series' parts and film series)
+FACTS_V = 3
 
 
 def get(url, accept="application/json", data=None, tries=3, raw=False):
@@ -198,7 +202,7 @@ def classify(pairs, cache):
 
 # 🎬 what counts as "the film": films and series (Wikidata P31) – the book's adaptations (P144 on the film) and, the other way
 # round, the film a book was written after (P144 on the book: novelisations)
-FILM_KINDS = {"Q11424": "film", "Q202866": "film", "Q29168811": "film", "Q506240": "film", "Q24862": "film",
+FILM_KINDS = {"Q11424": "film", "Q202866": "film", "Q29168811": "film", "Q506240": "film", "Q24862": "film", "Q24856": "film",
               "Q5398426": "series", "Q1259759": "series", "Q581714": "series", "Q117467246": "series"}
 
 
@@ -209,7 +213,8 @@ def films_of(batch, got):
     items = " ".join("wd:" + x for x in batch)
     kinds = " ".join("wd:" + k for k in FILM_KINDS)
     rows = []
-    for way, link in (("of", "?film wdt:P144 ?item ."), ("from", "?item wdt:P144 ?film .")):
+    for way, link in (("of", "?film wdt:P144 ?item ."), ("from", "?item wdt:P144 ?film ."),
+                      ("part", "?item wdt:P527 ?part . ?film wdt:P144 ?part .")):
         q = f"""
             SELECT ?item ?film ?t ?date ?n WHERE {{
               VALUES ?item {{ {items} }}
@@ -219,7 +224,9 @@ def films_of(batch, got):
               OPTIONAL {{ ?film wikibase:sitelinks ?n . }}
             }}"""
         part = sparql(q, tries=2)
-        if part is None:
+        if part is None and way == "part":
+            part = []             # (a series' parts are a bonus – the book's own films stand without them)
+        elif part is None:
             print(f"  films ({way}): Wikidata did not answer – asked again next run", flush=True)
             return False
         for r in part:
@@ -241,10 +248,12 @@ def films_of(batch, got):
             f["year"] = y if not f["year"] else min(f["year"], y)
     # the film the book came from first, then the adaptations people know (in the most Wikipedias – Pride and Prejudice 2005
     # before Fire Island, the Harry Potter series before a fan film), newest first among equals; one with an article in fewer
-    # than two Wikipedias (a fan film, a loose take) is left out
+    # than two Wikipedias (a fan film, a loose take) or in less than a sixth of the best one's (a fan film beside the Harry
+    # Potter films) is left out
     def pick(fs):
         fs = sorted(fs.values(), key=lambda x: (not x["from"], -x["n"], -x["year"]))
-        return [x for x in fs if x["from"] or x["n"] >= 2][:3]
+        best = max([x["n"] for x in fs if not x["from"]] or [0])
+        return [x for x in fs if x["from"] or x["n"] >= max(2, best // 6)][:3]
     picked = {qid: pick(fs) for qid, fs in found.items()}
     ids = sorted({x["id"] for fs in picked.values() for x in fs})
     if ids:
@@ -316,6 +325,20 @@ def facts(qids, cache):
             if qid in got:
                 l = "no" if r.get("l") == "nb" else r.get("l", "")
                 got[qid]["names"][l] = r["lab"]
+        # surely a book? (a class of SURE some steps up) – one that is only a "written work" and has no author is no book
+        q3 = f"""
+            SELECT DISTINCT ?item WHERE {{
+              VALUES ?item {{ {" ".join("wd:" + x for x in batch)} }}
+              ?item wdt:P31/wdt:P279* ?g . VALUES ?g {{ {SURE} }}
+            }}"""
+        sure = sparql(q3, tries=2)
+        if sure is None:
+            sure = sparql(q3, tries=2, qlever=True)
+        if sure is not None:
+            sure = {r["item"].rsplit("/", 1)[-1] for r in sure}
+            for qid, f in got.items():
+                if qid not in sure and not f["authors"]:
+                    f["bad"] = True
         films_of(batch, got)
         for qid, f in got.items():
             old = cache.get(qid, {})
