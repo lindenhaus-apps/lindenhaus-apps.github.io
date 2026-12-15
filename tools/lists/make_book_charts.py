@@ -5,12 +5,19 @@ charts or something online? this must be for the country the persons live in and
 worldwide?").
 
 Official bestseller lists are licensed in most countries, so this is the other honest measure, the one the player's charts already use:
-what people in a country **read about** – Wikimedia's most-read articles per country (phones only, the last seven days; computers bring
-the bots), kept to books by asking Wikidata (novels, literary works, book series, comics and manga; no scriptures). A book read about in
-several languages counts once with all its readers. One small file per scope in family/books/: every country we know, EU (Europe),
-WORLD. Each book: its Wikidata id, its names in the app's languages, author, year, a cover (Open Library through Wikidata's Open Library
-id, else Google Books), the readers, the place a week before (the trend), and whether it is a children's or young adult book (a child's
-seat shows only those). Nothing about anybody comes here; the public project's builds cost nothing.
+what people **read about** on Wikipedia. Books are rarely among a whole country's thousand most-read articles of a day (the first version
+asked only those, and a country found four books), so it works in two steps:
+  1. **Which books** – every book that stood among a language's most-read articles in the last six months (monthly lists) or the last two
+     weeks (daily lists), plus the well-known books of that language (Wikidata: a book with articles in 40 or more Wikipedias); kept to
+     books by asking Wikidata (novels, literary works, book series, comics and manga; no scriptures) – remembered between runs.
+  2. **How much they are read now** – each of them, its readers of the last seven days on phones (Wikimedia's per-article counts;
+     computers bring the bots).
+A country's chart is its languages' readers (Germany, Austria and Switzerland's German side read the same German Wikipedia) plus, five
+times weighted, what stood among that very country's own most-read lists this week – so a country keeps its own colour. EU sums the
+European languages, WORLD all of them. One small file per scope in family/books/. Each book: its Wikidata id, its names in the app's
+languages, author, year, a cover (Open Library through Wikidata's Open Library id, else Google Books), the readers, yesterday's place
+(the trend), and whether it is a children's or young adult book (a child's seat shows only those). Nothing about anybody comes here;
+the public project's builds cost nothing.
 
 This is a script of its own beside the player's make_charts.py – the player's chart job is not touched.
 
@@ -35,11 +42,20 @@ EUROPE = {"GB", "IE", "DE", "AT", "CH", "FR", "BE", "LU", "NL", "ES", "PT", "IT"
 NAME_LANGS = sorted({l for ls in COUNTRIES.values() for l in ls} | {"en", "de"})
 DAYS = 7
 TOP = 20
-BATCH = 120
+BATCH = 200
+# The languages whose readers are counted (every country's language above, the big ones first – each is one list of candidates)
+COUNT_LANGS = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "sv", "da", "no", "fi", "cs", "hu", "ro", "el", "tr", "uk", "ja", "ko",
+               "zh", "he", "id", "sk", "bg", "hr", "sl", "sr", "et", "lv", "lt", "hi", "ms"]
+EUROPE_LANGS = {"de", "fr", "es", "it", "pt", "nl", "pl", "sv", "da", "no", "fi", "cs", "hu", "ro", "el", "uk", "sk", "bg", "hr", "sl",
+                "sr", "et", "lv", "lt"}
+MONTHS = 6          # monthly most-read lists that name candidates
+RECENT = 7          # daily most-read lists that name candidates (their first 500)
+PER_LIST = 1000     # (the lists' own length)
+FAMOUS = 40         # a book in this many Wikipedias is a candidate in each of them
 # Books: literary work, written work, novel, book, book series, novel series, comics, comic book series, graphic novel, manga, light novel
 BOOKS = "wd:Q7725634 wd:Q47461344 wd:Q8261 wd:Q571 wd:Q277759 wd:Q1667921 wd:Q1004 wd:Q14406742 wd:Q725377 wd:Q21198342 wd:Q747381"
-# Never a "top paw": scriptures and religious texts, and texts that are themselves history's crimes
-NOT = "wd:Q179461 wd:Q1640824 wd:Q9174"
+# Never in the charts: scriptures and religious texts, texts that are themselves history's crimes, songs and music (a carol is no book)
+NOT = "wd:Q179461 wd:Q1640824 wd:Q9174 wd:Q7366 wd:Q2188189 wd:Q105543609"
 NOT_TITLES = re.compile(r"(?i)^(mein kampf|bible|bibel|quran|koran|torah|tora)\b")
 # Children's and young adult literature (genre): the only ones on a child's seat
 KIDS = {"Q131539", "Q1233720", "Q8275050", "Q4167836"}
@@ -144,7 +160,7 @@ def classify(pairs, cache):
             found = {r["t"]: r["item"].rsplit("/", 1)[-1] for r in rows if r.get("t") and r.get("item")}
             for t in batch:
                 cache[f"{lang}|{t}"] = found.get(t)
-            time.sleep(1.0)
+            time.sleep(0.3)
     return {p: cache.get(f"{p[0]}|{p[1]}") for p in pairs}
 
 
@@ -223,6 +239,59 @@ def cover(f):
     return "-"
 
 
+def top_list(lang, y, m, d):
+    """A language's most-read list (phones) of a day, or of a month with d == "all-days"."""
+    doc = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia.org/mobile-web/{y}/{m}/{d}")
+    try:
+        arts = doc["items"][0]["articles"]
+    except Exception:
+        return []
+    out = []
+    for a in arts[:PER_LIST]:
+        t = (a.get("article") or "").replace("_", " ")
+        if t and t not in ("Main Page", "-") and not namespaced(t):
+            out.append(t)
+    return out
+
+
+def candidates(lang, today):
+    """The titles that may be books in [lang]: the monthly and daily most-read lists, and the well-known books of that language."""
+    names = set()
+    first = today.replace(day=1)
+    for i in range(1, MONTHS + 1):
+        mo = (first - datetime.timedelta(days=1)) if i == 1 else (mo.replace(day=1) - datetime.timedelta(days=1))
+        names.update(top_list(lang, f"{mo:%Y}", f"{mo:%m}", "all-days"))
+        time.sleep(0.1)
+    for d in days_back(RECENT):
+        names.update(top_list(lang, f"{d:%Y}", f"{d:%m}", f"{d:%d}")[:500])
+        time.sleep(0.1)
+    return names
+
+
+def famous(lang):
+    """The well-known books with an article in [lang] (FAMOUS or more Wikipedias) – classics are read every day without a peak."""
+    q = f"""
+        SELECT ?t ?item WHERE {{
+          ?item wikibase:sitelinks ?n . FILTER(?n >= {FAMOUS})
+          ?item wdt:P31/wdt:P279? ?cls . VALUES ?cls {{ {BOOKS} }}
+          FILTER NOT EXISTS {{ ?item wdt:P31/wdt:P279? ?bad . VALUES ?bad {{ {NOT} }} }}
+          ?a schema:about ?item ; schema:isPartOf <https://{lang}.wikipedia.org/> ; schema:name ?t .
+        }} LIMIT 3000"""
+    rows = sparql(q) or []
+    return {r["t"]: r["item"].rsplit("/", 1)[-1] for r in rows if r.get("t") and r.get("item")}
+
+
+def readers(lang, title, start, end):
+    """[title]'s readers on phones in [lang] from [start] to [end] (YYYYMMDD)."""
+    art = urllib.parse.quote(title.replace(" ", "_"), safe="")
+    doc = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{lang}.wikipedia.org/mobile-web/user/{art}/daily/{start}00/{end}00",
+              tries=2)
+    try:
+        return sum(int(i.get("views", 0)) for i in doc["items"])
+    except Exception:
+        return 0
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "family/books"
     cdir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), ".book-cache")
@@ -234,30 +303,47 @@ def main():
     days = days_back(DAYS)
     week = f"{days[-1]:%Y-%m-%d}..{days[0]:%Y-%m-%d}"
 
+    # 1. which books, per language (the lists' titles asked of Wikidata, remembered; the well-known ones directly)
+    today = datetime.datetime.utcnow().date()
+    start, end = f"{days[-1]:%Y%m%d}", f"{days[0]:%Y%m%d}"
+    by_lang = {}
+    for lang in COUNT_LANGS:
+        names = candidates(lang, today)
+        books = {t: q for (l, t), q in classify([(lang, t) for t in names], classes).items() if q and not NOT_TITLES.match(t)}
+        for t, q in famous(lang).items():
+            if not NOT_TITLES.match(t):
+                books.setdefault(t, q)
+                classes[f"{lang}|{t}"] = q
+        json.dump(classes, open(cpath, "w"))
+        # 2. how much each is read now (phones, seven days) – a book with several articles counts once
+        tally = collections.Counter()
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for (t, q), n in zip(books.items(), pool.map(lambda tq: readers(lang, tq[0], start, end), books.items())):
+                tally[q] += n
+        by_lang[lang] = tally
+        print(f"{lang}: {len(names)} names, {len(books)} books, read {sum(tally.values())} times")
+
+    # a country: its languages' readers, plus five times what stood in that very country's own lists this week
     per_country = {}
     for cc, langs in COUNTRIES.items():
-        v = week_of(cc, days, set(langs) | {"en"})
-        if not v:
-            print(f"{cc}: no list")
-            continue
-        # (the 600 most-read per language are enough – books are never among the very last)
-        keep = []
-        for lang in set(l for l, _ in v):
-            keep += [p for p, _ in sorted(((p, n) for p, n in v.items() if p[0] == lang), key=lambda x: -x[1])[:600]]
-        books = classify(keep, classes)
         tally = collections.Counter()
-        for p in keep:
-            qid = books.get(p)
-            if qid and not NOT_TITLES.match(p[1]):
-                tally[qid] += v[p]
+        for l in langs:
+            tally.update(by_lang.get(l, {}))
+        v = week_of(cc, days, set(langs) | {"en"})
+        own = classify(list(v.keys()), classes)
+        for p, n in v.items():
+            q = own.get(p)
+            if q and not NOT_TITLES.match(p[1]):
+                tally[q] += 5 * n
         per_country[cc] = tally
-        print(f"{cc}: {len(tally)} books")
-        json.dump(classes, open(cpath, "w"))
+        print(f"{cc}: {len([1 for _, n in tally.items() if n > 0])} books")
+    json.dump(classes, open(cpath, "w"))
 
     scopes = dict(per_country)
-    scopes["EU"] = sum((t for c, t in per_country.items() if c in EUROPE), collections.Counter())
-    scopes["WORLD"] = sum(per_country.values(), collections.Counter())
-    top_ids = sorted({q for t in scopes.values() for q, _ in t.most_common(TOP)})
+    scopes["EU"] = sum((t for l, t in by_lang.items() if l in EUROPE_LANGS), collections.Counter())
+    scopes["WORLD"] = sum(by_lang.values(), collections.Counter())
+    top_ids = sorted({q for t in scopes.values() for q, _ in t.most_common(TOP + 10)})
     facts(top_ids, book_facts)
     for qid in top_ids:
         f = book_facts.get(qid)
@@ -280,10 +366,12 @@ def main():
             except Exception:
                 pass
         rows = []
-        for rank, (qid, n) in enumerate(tally.most_common(TOP), start=1):
+        for rank, (qid, n) in enumerate(tally.most_common(TOP + 10), start=1):
+            if len(rows) >= TOP:
+                break
             f = book_facts.get(qid, {})
             names = f.get("names", {})
-            if not names:
+            if not names or n <= 0:
                 continue
             c = f.get("cover", "")
             rows.append({"rank": len(rows) + 1, "id": qid, "names": names, "author": ", ".join(f.get("authors", [])[:2]),
