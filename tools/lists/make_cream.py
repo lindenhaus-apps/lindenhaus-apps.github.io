@@ -202,22 +202,23 @@ def collect(types, min_sl, label):
     of = {}
     for q, sq, o in rows: of.setdefault(q, {})[sq] = o
     def n(sq): return max(size.get(sq, 0), len(members.get(sq, ())))
-    # 🧩 A saga carries its name: a series is this film's saga in name when its own name, or at least half of its other
-    # films here, share a word of the film's title (Spider-Man: Brand New Day ↔ the MCU's Spider-Man films). A grouping
-    # that cuts across sagas – a studio's "phase" (the MCU's Phase Six: Fantastic Four, Avengers, Spider-Man) – shares no
-    # such word and only stands in where nothing else does; among the sagas in name the smallest wins as before (the MCU's
-    # Spider-Man films before every Spider-Man film). Nathan, 16 Dec 2026: "spiderman movie series are not all the same".
-    def kin(q, sq):
+    # 🧩 A saga carries its name: the series whose name the film's title carries most wins (Spider-Man: No Way Home →
+    # "Spider-Man", the MCU's, not "The Amazing Spider-Man", which carries only half its name); without a name in common
+    # a series where at least half of its other films share a word of the title. A studio's list or "phase" (list of Pixar
+    # films, DreamWorks Animation feature films, the MCU's Phase Six, BBC's 100 Greatest Films) is never a saga – no saga
+    # is better than a wrong one ("Part 43 of 46"); among equals the smallest wins (the MCU's Spider-Man films before every
+    # Spider-Man film). Nathan, 16 Dec 2026: "spiderman movie series are not all the same".
+    def fit(q, sq):
         mine = words(items[q])
-        if not mine: return False
-        if mine & words({"en": names.get(sq, "")}): return True
+        f = name_fit(mine, names.get(sq, ""))
+        if f: return f
         others = [m for m in members.get(sq, ()) if m != q]
-        return bool(others) and 2 * sum(1 for m in others if mine & words(items[m])) >= len(others)
+        return 0.4 if mine and others and 2 * sum(1 for m in others if mine & words(items[m])) >= len(others) else 0.0
     for q, sers in of.items():
-        named = [sq for sq in sers if sq in names]
+        named = [sq for sq in sers if sq in names and not listy(names[sq])]
         if not named: continue
         withtwo = [sq for sq in named if n(sq) >= 2] or named
-        saga = min(withtwo, key=lambda sq: (0 if kin(q, sq) else 1, n(sq), sq))
+        saga = min(withtwo, key=lambda sq: (-fit(q, sq), n(sq), sq))
         items[q]["ser"] = names[saga]
         o = sers.get(saga)
         if o and re.fullmatch(r"\d{1,3}", o.strip()): items[q]["part"] = int(o.strip())
@@ -235,6 +236,18 @@ def collect(types, min_sl, label):
 
 _SMALL = set("the a an and of in on at to for from with vs part chapter episode movie film films saga series trilogy universe "
               "cinematic franchise collection der die das und ein eine le la les el los las il des du de del".split())
+
+_LISTY = re.compile(r"^list of\b|\bfeature films?\b|\bproductions\b|\bphase\b|\bgreatest\b|\b1001?\b|\btop \d|\bfilmography\b", re.I)
+
+def listy(name):
+    """A list, not a saga: a studio's films, a phase, a critics' best-of (list of Pixar films, BBC's 100 Greatest Films …)."""
+    return bool(_LISTY.search(name or ""))
+
+def name_fit(mine, name):
+    """How much of a series' name the film's title carries: 1.0 for Spider-Man in Spider-Man: No Way Home, 0.5 for
+    The Amazing Spider-Man; 0 where they share nothing."""
+    ws = words({"en": name})
+    return len(mine & ws) / len(ws) if ws and mine else 0.0
 
 def words(d):
     """The words of a title that name it (Spider-Man → spiderman): small words, numbers and roman numerals left out."""
