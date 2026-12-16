@@ -4,6 +4,12 @@ Cream list: well-known films and series from Wikidata (CC0), for ratings and the
 Runs in GitHub Actions once a week (workflow "Refresh cream list") and writes
 app/src/main/assets/cream.bin, which ships inside the app. No own server, no API key.
 
+⚠ ONE FILE IN TWO PLACES – change both in the same session: lindenhaus-player tools/cream/make_cream.py (the list inside
+the app) and lindenhaus-apps.github.io tools/lists/make_cream.py (the website's daily shelf list, which every app takes a
+day after an update and uses instead of its own). The website's copy fell behind for weeks (found 16 Dec 2026): its list
+had no part numbers, no universes, no running times, no "mul" titles and arbitrary sagas – so Shrek lost "part 1 of 4",
+Spider-Man's films got mixed and Cat TV's world programme lost its films' minutes, a day after every update.
+
 Per title: Wikidata number, year, sitelinks (= in how many Wikipedia languages it has an article:
 how well-known it is worldwide), IMDb and TMDb ids, English and German title, Rotten Tomatoes and
 Metacritic scores, box office (USD), Oscars, flags (animated, family, christmas and the genres,
@@ -44,7 +50,7 @@ def val(b, k):
 # Genre letters (lower case; a f x h y m were there before and keep their meaning):
 # c comedy · d drama · r romance · t thriller/mystery · k crime · s science fiction · y fantasy
 # h horror · b action · v adventure · u documentary · w war/history · e western · q music
-# f family · a animation · o sport · x christmas · l reality/talk
+# f family · a animation · o sport · x christmas · l reality/talk · g true story (biographical, true crime, docudrama)
 GENRE_WORDS = [
     ("c", r"comed|sitcom|parody|satir|slapstick|mockumentary|sketch"),
     ("d", r"drama|melodrama|soap opera|tragedy"),
@@ -65,6 +71,7 @@ GENRE_WORDS = [
     ("o", r"\bsport"),
     ("x", r"christmas"),
     ("l", r"reality|talk show|game show|variety|talent show|cooking"),
+    ("g", r"biograph|biopic|true crime|docudrama|based on (a )?true|based on real"),
 ]
 GENRE_RES = [(k, re.compile(w, re.I)) for k, w in GENRE_WORDS]
 
@@ -86,7 +93,11 @@ def collect(types, min_sl, label):
         items[q] = dict(sl=int(float(val(b, "s") or 0)), y=int(float(val(b, "y"))) if val(b, "y") else None,
                         imdb=val(b, "i"), tmdb=val(b, "t"))
     print(f"  {len(items)} titles", flush=True)
-    for lang in ("en", "de"):
+    # (Wikidata's "mul" label – the title in every language – replaces the English and German labels where
+    # they said the same: since then "The Dark Knight", "Pulp Fiction" or "Oppenheimer" had neither and fell out
+    # of the list, and "The Godfather" kept only "Der Pate" – Nathan, 18 Nov 2026: "movies which are very famous
+    # and good critiques just dont have any". The "mul" label stands in for a missing one.)
+    for lang in ("en", "de", "mul"):
         print(f"{label}: labels {lang}", flush=True)
         for b in run(f"""SELECT ?item ?l WHERE {{ {base(types, min_sl)} ?item rdfs:label ?l . FILTER(LANG(?l) = "{lang}") }}"""):
             q = qid(b)
@@ -112,6 +123,14 @@ def collect(types, min_sl, label):
             ?item p:P2142 ?st . ?st psv:P2142 ?v . ?v wikibase:quantityAmount ?a ; wikibase:quantityUnit wd:Q4917 }} GROUP BY ?item"""):
             q = qid(b)
             if q in items and val(b, "box"): items[q]["box"] = int(float(val(b, "box")) / 1_000_000)
+        # ⏱ the running time in minutes (CatChoir's world programme times its films by it); the shortest cut where there are several
+        print("films: running time", flush=True)
+        for b in run(f"""SELECT ?item (MIN(?a) AS ?m) WHERE {{ {base(types, min_sl)}
+            ?item p:P2047 ?st . ?st psv:P2047 ?v . ?v wikibase:quantityAmount ?a ; wikibase:quantityUnit wd:Q7727 }} GROUP BY ?item"""):
+            q = qid(b)
+            if q in items and val(b, "m"):
+                m = int(float(val(b, "m")))
+                if 40 <= m <= 300: items[q]["min"] = m
         print("films: oscars", flush=True)
         for b in run(f"""SELECT ?item (COUNT(DISTINCT ?aw) AS ?n) WHERE {{ {base(types, min_sl)}
             ?item wdt:P166 ?aw . ?aw wdt:P31 wd:Q19020 }} GROUP BY ?item"""):
@@ -130,49 +149,123 @@ def collect(types, min_sl, label):
     # platforms ("Netflix", "4K") instead of genres. The app reads the letters (Cream.Entry.genres).
     print(f"{label}: genre names", flush=True)
     for b in run(f"""SELECT ?item ?gl WHERE {{ {base(types, min_sl)}
-        ?item wdt:P136 ?g . ?g rdfs:label ?gl . FILTER(LANG(?gl) = "en") }}"""):
+        ?item wdt:P136 ?g . ?g rdfs:label ?gl . FILTER(LANG(?gl) IN ("en", "mul")) }}"""):
         q = qid(b)
         if q not in items: continue
         letters = genre_letters(val(b, "gl") or "")
         if letters:
             items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + letters)))
+    # 🗞 a true story (letter g, the "True tails" row): a drama whose main subject (P921) or source (P144) is a real person –
+    # Narcos (Pablo Escobar), Griselda, The Serpent; documentaries keep their own letter u and stay out of that row
+    print(f"{label}: true stories", flush=True)
+    for b in run(f"""SELECT DISTINCT ?item WHERE {{ {base(types, min_sl)}
+        {{ ?item wdt:P921 ?p }} UNION {{ ?item wdt:P144 ?p }} ?p wdt:P31 wd:Q5 . }}"""):
+        q = qid(b)
+        if q in items:
+            items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + "g")))
     # free posters: the poster file on Wikimedia Commons (only freely licensed files live there –
     # mostly old films and some studios' own releases); the app shows them as covers without a provider
     print(f"{label}: posters", flush=True)
     for b in run(f"""SELECT ?item (SAMPLE(?p) AS ?poster) WHERE {{ {base(types, min_sl)} ?item wdt:P3383 ?p . }} GROUP BY ?item"""):
         q, p = qid(b), val(b, "poster")
         if q in items and p: items[q]["poster"] = urllib.parse.unquote(p.rsplit("/", 1)[-1])
+    # 🎞 sagas (P179 "part of the series"): asked title by title in chunks – the one big question came back empty every
+    # week (Wikidata's time limit), so no film had its saga (found 19 Nov 2026). Every series of a film is kept: the
+    # smallest one with at least two of our titles is its saga (The Avengers, The Hunger Games), the biggest its universe
+    # (the Marvel Cinematic Universe); the part's number from P1545 where Wikidata has it.
     print(f"{label}: series", flush=True)
-    ser_of = {}
-    for b in run(f"""SELECT ?item ?ser WHERE {{ {base(types, min_sl)} ?item wdt:P179 ?ser . }}"""):
-        q, sq = qid(b), qid(b, "ser")
-        if q in items and sq: ser_of[q] = sq
-    ids = sorted(set(ser_of.values()))
+    rows = []
+    keys = sorted(items)
+    for i in range(0, len(keys), 300):
+        chunk = " ".join("wd:Q%d" % x for x in keys[i:i + 300])
+        for b in run(f"""SELECT ?item ?ser ?ord WHERE {{ VALUES ?item {{ {chunk} }} ?item p:P179 ?st . ?st ps:P179 ?ser .
+            OPTIONAL {{ ?st pq:P1545 ?ord }} }}"""):
+            q, sq = qid(b), qid(b, "ser")
+            if q in items and sq: rows.append((q, sq, val(b, "ord")))
+    members = {}
+    for q, sq, _ in rows: members.setdefault(sq, set()).add(q)
+    ids = sorted(members)
+    # how many parts each series has in all of Wikidata (not only the well-known ones in our list)
+    size = {}
+    for i in range(0, len(ids), 200):
+        chunk = " ".join("wd:Q%d" % x for x in ids[i:i + 200])
+        for b in run(f"""SELECT ?ser (COUNT(DISTINCT ?f) AS ?n) WHERE {{ VALUES ?ser {{ {chunk} }} ?f wdt:P179 ?ser .
+            VALUES ?t {{ {types} }} ?f wdt:P31 ?t }} GROUP BY ?ser"""):
+            sq = qid(b, "ser")
+            if sq: size[sq] = int(float(val(b, "n") or 0))
     names = {}
     for i in range(0, len(ids), 400):
         chunk = " ".join("wd:Q%d" % x for x in ids[i:i + 400])
-        for b in run(f"""SELECT ?ser ?l WHERE {{ VALUES ?ser {{ {chunk} }} ?ser rdfs:label ?l . FILTER(LANG(?l) = "en") }}"""):
-            names[qid(b, "ser")] = val(b, "l")
-    for q, sq in ser_of.items():
-        if sq in names: items[q]["ser"] = names[sq]
+        for b in run(f"""SELECT ?ser ?l (LANG(?l) AS ?lang) WHERE {{ VALUES ?ser {{ {chunk} }} ?ser rdfs:label ?l . FILTER(LANG(?l) IN ("en", "mul")) }}"""):
+            # (English first; "mul" where there is no English one)
+            if val(b, "lang") == "en" or qid(b, "ser") not in names: names[qid(b, "ser")] = val(b, "l")
+    of = {}
+    for q, sq, o in rows: of.setdefault(q, {})[sq] = o
+    def n(sq): return max(size.get(sq, 0), len(members.get(sq, ())))
+    # 🧩 A saga carries its name: a series is this film's saga in name when its own name, or at least half of its other
+    # films here, share a word of the film's title (Spider-Man: Brand New Day ↔ the MCU's Spider-Man films). A grouping
+    # that cuts across sagas – a studio's "phase" (the MCU's Phase Six: Fantastic Four, Avengers, Spider-Man) – shares no
+    # such word and only stands in where nothing else does; among the sagas in name the smallest wins as before (the MCU's
+    # Spider-Man films before every Spider-Man film). Nathan, 16 Dec 2026: "spiderman movie series are not all the same".
+    def kin(q, sq):
+        mine = words(items[q])
+        if not mine: return False
+        if mine & words({"en": names.get(sq, "")}): return True
+        others = [m for m in members.get(sq, ()) if m != q]
+        return bool(others) and 2 * sum(1 for m in others if mine & words(items[m])) >= len(others)
+    for q, sers in of.items():
+        named = [sq for sq in sers if sq in names]
+        if not named: continue
+        withtwo = [sq for sq in named if n(sq) >= 2] or named
+        saga = min(withtwo, key=lambda sq: (0 if kin(q, sq) else 1, n(sq), sq))
+        items[q]["ser"] = names[saga]
+        o = sers.get(saga)
+        if o and re.fullmatch(r"\d{1,3}", o.strip()): items[q]["part"] = int(o.strip())
+        else:
+            # no number in Wikidata (Shrek): the order they came out, where every part of the saga is in our list
+            mem = sorted(members.get(saga, ()), key=lambda m: (items[m].get("y") or 9999, m))
+            years = [items[m].get("y") for m in mem]
+            if len(mem) >= 2 and len(mem) == n(saga) and None not in years and len(set(years)) == len(years):
+                items[q]["part"] = mem.index(q) + 1
+        if n(saga) >= 2: items[q]["parts"] = n(saga)
+        big = max(named, key=lambda sq: (n(sq), -sq))
+        if big != saga and n(big) > n(saga) and n(big) >= 3: items[q]["uni"] = names[big]
+    print(f"  {sum(1 for d in items.values() if d.get('ser'))} {label} in a saga, {len(ids)} series", flush=True)
     return items
+
+_SMALL = set("the a an and of in on at to for from with vs part chapter episode movie film films saga series trilogy universe "
+              "cinematic franchise collection der die das und ein eine le la les el los las il des du de del".split())
+
+def words(d):
+    """The words of a title that name it (Spider-Man → spiderman): small words, numbers and roman numerals left out."""
+    out = set()
+    for title in (d.get("en"), d.get("mul"), d.get("de")):
+        if not title: continue
+        s = re.sub(r"(?<=\w)[-'’](?=\w)", "", title.lower())
+        for w in re.findall(r"[^\W_]+", s):
+            if len(w) >= 3 and w not in _SMALL and not w.isdigit() and not re.fullmatch(r"[ivxlc]+", w): out.add(w)
+    return out
 
 def pack(items):
     out = []
     for q, d in sorted(items.items(), key=lambda kv: -kv[1]["sl"]):
+        # (a missing English or German title: the "mul" one, the title in every language)
+        if d.get("mul"):
+            d.setdefault("en", d["mul"]); d.setdefault("de", d["mul"])
         if not d.get("en") and not d.get("de"): continue
         imdb = d.get("imdb")
         out.append([q, d.get("y"), d["sl"], int(imdb[2:]) if imdb and imdb.startswith("tt") and imdb[2:].isdigit() else None,
                     int(d["tmdb"]) if d.get("tmdb", "") and str(d.get("tmdb")).isdigit() else None,
                     d.get("en"), d.get("de") if d.get("de") != d.get("en") else None,
-                    d.get("rt"), d.get("mc"), d.get("box"), d.get("osc"), d.get("fl"), d.get("ser"), d.get("poster")])
+                    d.get("rt"), d.get("mc"), d.get("box"), d.get("osc"), d.get("fl"), d.get("ser"), d.get("poster"),
+                    d.get("part"), d.get("parts"), d.get("uni"), d.get("min")])
     return out
 
 def main():
     films = collect(FILM_TYPES, MIN_SL, "films")
     series = collect(SERIES_TYPES, MIN_SL_SERIES, "series")
     doc = {"v": 1, "made": datetime.date.today().isoformat(), "source": "Wikidata (CC0)",
-           "fields": ["qid", "year", "sitelinks", "imdb", "tmdb", "en", "de", "rt", "mc", "box_musd", "oscars", "flags", "series", "poster"],
+           "fields": ["qid", "year", "sitelinks", "imdb", "tmdb", "en", "de", "rt", "mc", "box_musd", "oscars", "flags", "series", "poster", "part", "parts", "universe", "minutes"],
            "films": pack(films), "series": pack(series)}
     for k in ("films", "series"):
         rows = doc[k]
@@ -180,8 +273,15 @@ def main():
         print(f"{k}: {len(rows)} titles · year {share(1)}% · imdb {share(3)}% · tmdb {share(4)}% · de {share(6)}% · rt {share(7)}% · mc {share(8)}% · box {share(9)}% · oscars {share(10)}% · flags {share(11)}% · series {share(12)}% · posters {share(13)}%")
     if len(doc["films"]) < 2000:
         print("too few films, keeping the old list"); sys.exit(1)
+    # a step that used to bring thousands and brought (almost) nothing: Wikidata failed – the old list stays, and the run is
+    # red, so it is seen (the sagas were empty for weeks without anybody noticing)
+    films = doc["films"]
+    for i, what, least in ((5, "English titles", 2000), (7, "critics' scores", 3000), (12, "sagas", 400), (11, "genres", 3000)):
+        n = sum(1 for r in films if r[i] is not None)
+        if n < least:
+            print(f"only {n} films with {what} (at least {least} expected) – keeping the old list"); sys.exit(1)
     raw = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
-    # (mtime=0: the same list gives the same bytes – the shelf then sends nothing new)
+    # (mtime=0: the same list gives the same bytes – the website's shelf then sends nothing new)
     with gzip.GzipFile(sys.argv[1], "wb", compresslevel=9, mtime=0) as f: f.write(raw)
     print(f"written {sys.argv[1]}: {len(raw)//1024} KB raw")
 
