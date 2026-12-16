@@ -1,4 +1,5 @@
 # Lindenhaus Apps – everything may be read; the invitation links are for one family each, not for a search
 User-agent: *
 Disallow: /family/join/
+Disallow: /tv/
 Sitemap: https://lindenhaus-apps.github.io/sitemap.xml

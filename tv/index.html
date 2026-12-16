@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080A">
+<title>Set up your TV · Lindenhaus Player</title>
+<!--
+  The TV's "set up with your phone" QR code (16 Dec 2026). A phone with Lindenhaus Player opens this link in the app itself
+  (Android App Link, see /.well-known/assetlinks.json) and never shows this page. Everyone else lands here and goes on to the TV's
+  own small page in the home Wi-Fi. The TV's address, its one-time page and its key ride after the "#", which a browser never
+  sends to any server – this page reads them right here and passes them on. Only an address inside a home network is accepted.
+  No cookies, no trackers, nothing loaded from elsewhere.
+-->
+<style>
+  :root { --bg:#07080A; --glass:rgba(255,255,255,.055); --edge:rgba(255,255,255,.12); --text:#F4F1E8; --dim:#A9A39A; --red:#E5432D; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); }
+  body { font:17px/1.5 Jost,Futura,"Century Gothic","Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:48px 16px;
+    background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(229,131,45,.16),transparent 70%),var(--bg); }
+  main { width:100%; max-width:440px; text-align:center; }
+  h1 { font-size:30px; line-height:1.1; font-weight:600; margin:18px 0 8px; }
+  p { color:var(--dim); margin:0 0 22px; }
+  a.b { display:block; padding:15px 18px; margin:10px 0; border-radius:28px; text-decoration:none; font-weight:600; font-size:18px;
+    color:#fff; background:var(--red); }
+  a.b.alt { background:var(--glass); border:1px solid var(--edge); color:var(--text); font-weight:400; }
+  .cat { font-size:64px; line-height:1; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="cat" aria-hidden="true">📺</div>
+  <h1 id="t">Your TV is waiting</h1>
+  <p id="p">One moment – on to your TV.</p>
+  <div id="android" hidden>
+    <a class="b" id="app" href="#">Send the login from my app</a>
+    <a class="b alt" id="type" href="#">Type the login here instead</a>
+  </div>
+  <p id="bad" hidden>This code is not from a TV in a home network. Scan the code on your TV again.</p>
+</main>
+<script>
+{
+  const de = /^de\b/i.test(navigator.language || "");
+  const T = de ? { t: "Dein Fernseher wartet", p: "Einen Moment – weiter zu deinem Fernseher.", pa: "Hast du Lindenhaus Player auf diesem Handy? Dann schickt die App deinen Login.",
+      app: "Login aus meiner App schicken", type: "Login hier eintippen", bad: "Dieser Code kommt nicht von einem Fernseher im Heimnetz. Scanne den Code am Fernseher noch einmal." }
+    : { t: "Your TV is waiting", p: "One moment – on to your TV.", pa: "Lindenhaus Player on this phone? Then the app sends your login.",
+      app: "Send the login from my app", type: "Type the login here instead", bad: "This code is not from a TV in a home network. Scan the code on your TV again." };
+  const $ = id => document.getElementById(id);
+  $("t").textContent = T.t; $("p").textContent = T.p; $("app").textContent = T.app; $("type").textContent = T.type; $("bad").textContent = T.bad;
+  if (de) document.documentElement.lang = "de";
+  // #<ip:port>/<page>/<key> – only a home network's address (10.x, 172.16–31.x, 192.168.x)
+  const m = /^#((10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):\d{2,5})\/([A-Za-z0-9_-]{8,40})\/([A-Za-z0-9_-]{20,60})$/.exec(location.hash);
+  if (!m) { $("p").hidden = true; $("bad").hidden = false; }
+  else {
+    const page = "http://" + m[1] + "/" + m[4], key = m[5], tvPage = page + "#" + key;
+    if (/Android/i.test(navigator.userAgent)) {
+      // (the app was not opened by the camera – an older app, or links not yet confirmed: one press opens it; without the app
+      // the browser goes on to the TV's page by itself)
+      $("p").textContent = T.pa; $("android").hidden = false;
+      $("app").href = "intent://phone-setup?tv=" + encodeURIComponent(page) + "&k=" + key +
+        "#Intent;scheme=lindenhaus;package=de.lindenhausapps.player;S.browser_fallback_url=" + encodeURIComponent(tvPage) + ";end";
+      $("type").href = tvPage;
+    } else location.replace(tvPage);
+  }
+}
+</script>
+</body>
+</html>

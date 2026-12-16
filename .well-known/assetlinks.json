@@ -1,10 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "de.lindenhausapps.player",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_SHA256_OF_THE_PLAY_APP_SIGNING_KEY"]
+      "sha256_cert_fingerprints": [
+        "51:82:87:D6:42:3E:A7:1C:88:47:C2:16:2F:F1:92:F6:D4:CA:A8:31:62:6D:B4:E2:66:59:92:ED:8A:8F:32:DF"
+      ]
     }
   }
 ]
