@@ -220,6 +220,7 @@ def collect(types, min_sl, label):
         withtwo = [sq for sq in named if n(sq) >= 2] or named
         saga = min(withtwo, key=lambda sq: (-fit(q, sq), n(sq), sq))
         items[q]["ser"] = names[saga]
+        items[q]["_sq"] = saga
         o = sers.get(saga)
         if o and re.fullmatch(r"\d{1,3}", o.strip()): items[q]["part"] = int(o.strip())
         else:
@@ -231,6 +232,30 @@ def collect(types, min_sl, label):
         if n(saga) >= 2: items[q]["parts"] = n(saga)
         big = max(named, key=lambda sq: (n(sq), -sq))
         if big != saga and n(big) > n(saga) and n(big) >= 3: items[q]["uni"] = names[big]
+    # 🏷 two series, one name (the Hills Have Eyes of 1977 and its remakes of 2006, the animated and the live-action How to
+    # Train Your Dragon): the app finds a saga's films by its name, so the series with the most films here keeps it and
+    # every other one carries its first year – "The Hills Have Eyes (2006)" – instead of mixing both litters
+    bysq = {}
+    for q, d in items.items():
+        if d.get("_sq"): bysq.setdefault(d["_sq"], []).append(q)
+    byname = {}
+    for sq, qs in bysq.items(): byname.setdefault(names[sq], []).append(sq)
+    for name, sqs in byname.items():
+        if len(sqs) < 2: continue
+        sqs.sort(key=lambda sq: (-len(bysq[sq]), min((items[m].get("y") or 9999) for m in bysq[sq]), sq))
+        for sq in sqs[1:]:
+            first = min((items[m].get("y") or 9999) for m in bysq[sq])
+            for m in bysq[sq]: items[m]["ser"] = f"{name} ({first})" if first < 9999 else f"{name} ({sq})"
+    for d in items.values(): d.pop("_sq", None)
+    # one number twice in one saga (Toy Story 3 and Buzz Lightyear of Star Command: The Adventure, both "3"): the film whose
+    # title carries the saga's name keeps it, the side story goes without
+    seen = {}
+    for q, d in items.items():
+        if d.get("ser") and d.get("part"): seen.setdefault((d["ser"], d["part"]), []).append(q)
+    for (name, _), qs in seen.items():
+        if len(qs) < 2: continue
+        qs.sort(key=lambda m: (-name_fit(words(items[m]), name), items[m].get("y") or 9999, m))
+        for m in qs[1:]: items[m].pop("part", None)
     # 🔢 the gaps: a part without its number between numbered ones gets the number its place by year gives (Frozen before
     # Frozen 2 → 1), where that number is free; a number past the saga's count (part 14 of 7 – a grouping that counts
     # differently) is dropped rather than shown wrong
