@@ -231,6 +231,28 @@ def collect(types, min_sl, label):
         if n(saga) >= 2: items[q]["parts"] = n(saga)
         big = max(named, key=lambda sq: (n(sq), -sq))
         if big != saga and n(big) > n(saga) and n(big) >= 3: items[q]["uni"] = names[big]
+    # 🔢 the gaps: a part without its number between numbered ones gets the number its place by year gives (Frozen before
+    # Frozen 2 → 1), where that number is free; a number past the saga's count (part 14 of 7 – a grouping that counts
+    # differently) is dropped rather than shown wrong
+    sagas = {}
+    for q, d in items.items():
+        if d.get("ser"): sagas.setdefault(d["ser"], []).append(q)
+    for qs in sagas.values():
+        mem = sorted(qs, key=lambda m: (items[m].get("y") or 9999, m))
+        years = [items[m].get("y") for m in mem]
+        if None not in years and len(set(years)) == len(years):
+            for i, m in enumerate(mem):
+                if items[m].get("part"): continue
+                taken = {items[x].get("part") for x in mem if items[x].get("part")}
+                after = next((j for j in range(i + 1, len(mem)) if items[mem[j]].get("part")), None)
+                before = next((j for j in range(i - 1, -1, -1) if items[mem[j]].get("part")), None)
+                guess = items[mem[after]]["part"] - (after - i) if after is not None else (
+                    items[mem[before]]["part"] + (i - before) if before is not None else None)
+                top = items[m].get("parts")
+                if guess and guess >= 1 and guess not in taken and (top is None or guess <= top): items[m]["part"] = guess
+        for m in qs:
+            d = items[m]
+            if d.get("part") and d.get("parts") and d["part"] > d["parts"]: d.pop("part")
     print(f"  {sum(1 for d in items.values() if d.get('ser'))} {label} in a saga, {len(ids)} series", flush=True)
     return items
 
