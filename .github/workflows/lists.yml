@@ -29,6 +29,10 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the shelf as it is when this run begins, not when it was asked for: a run waiting in the queue behind another
+          # (concurrency above) otherwise starts from the older shelf and cannot put its lists on top (17 Dec 2026)
+          ref: main
       - name: The cat's film list (Wikidata, CC0)
         if: github.event_name != 'workflow_dispatch' || inputs.build
         timeout-minutes: 45
