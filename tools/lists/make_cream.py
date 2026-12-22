@@ -23,7 +23,9 @@ UA = "LindenhausPlayer-CreamList/1.0 (https://lindenhaus-apps.github.io; build s
 MIN_SL = 18          # films known in at least this many Wikipedia languages
 MIN_SL_SERIES = 25
 
-FILM_TYPES = "wd:Q11424 wd:Q24869 wd:Q29168811 wd:Q202866 wd:Q506240"
+# (wd:Q20650540 anime film since 22 Dec 2026: Spirited Away, My Neighbor Totoro, Your Name are anime films, not "films" – they
+# were missing from the list altogether, and the Drawing Room found five Ghibli films)
+FILM_TYPES = "wd:Q11424 wd:Q24869 wd:Q29168811 wd:Q202866 wd:Q506240 wd:Q20650540"
 SERIES_TYPES = "wd:Q5398426 wd:Q581714 wd:Q1259759"
 
 def run(q, tries=5):
@@ -249,7 +251,7 @@ def collect(types, min_sl, label):
             q = qid(b)
             if q in items: items[q]["osc"] = int(val(b, "n") or 0)
     print(f"{label}: genres", flush=True)
-    flags = {"Q202866": "a", "Q29168811": "a", "Q1361932": "f", "Q1762165": "x", "Q200092": "h", "Q157394": "y", "Q1342372": "m"}
+    flags = {"Q202866": "a", "Q29168811": "a", "Q20650540": "an", "Q1361932": "f", "Q1762165": "x", "Q200092": "h", "Q157394": "y", "Q1342372": "m"}
     for b in run(f"""SELECT ?item ?g WHERE {{ {base(types, min_sl)}
         {{ ?item wdt:P136 ?g }} UNION {{ ?item wdt:P31 ?g }} VALUES ?g {{ {' '.join('wd:' + k for k in flags)} }} }}"""):
         q = qid(b)
