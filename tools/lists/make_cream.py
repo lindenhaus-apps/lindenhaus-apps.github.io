@@ -105,7 +105,8 @@ STUDIOS = [
 ]
 # the same houses as Wikipedia names them in its categories ("Pixar animated films", "Films directed by Makoto Shinkai")
 STUDIO_CATS = [
-    ("ghibli", r"^studio ghibli (animated )?films"),
+    # (Ghibli's films stand under their directors more often than under the studio – 4 of about 20 found by the studio alone)
+    ("ghibli", r"^studio ghibli|^films directed by (hayao miyazaki|isao takahata|goro miyazaki|hiromasa yonebayashi|yoshifumi kondo)"),
     ("pixar", r"^pixar (animated )?films"),
     ("disney", r"^walt disney animation studios|^disney animated features canon|^walt disney productions animated"),
     ("dreamworks", r"^dreamworks animation (animated )?films"),
