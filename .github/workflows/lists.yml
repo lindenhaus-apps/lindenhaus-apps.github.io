@@ -4,6 +4,9 @@
 # signs them (tools/lists/sign_lists.py, the secret LIST_SIGNING_KEY). The apps fetch player/lists/ and take a list only
 # with the right signature. Nothing runs for anybody here and nothing about anybody comes here: it is a shelf of files.
 # Builds in this public project cost nothing.
+# One source (22 Dec 2026): these lists are THE lists – the app ships a weekly copy of them (the player's cream.yml and
+# freefilms.yml). Hand edits (a new Free TV channel, a moved live page) are made here in player/lists/, never only in the app.
+# The free films and YouTube packs need the secret YOUTUBE_API_KEY in this project; without it they stay as they are.
 name: Lists
 
 on:
