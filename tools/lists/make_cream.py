@@ -22,6 +22,10 @@ ENDPOINT = "https://query.wikidata.org/sparql"
 UA = "LindenhausPlayer-CreamList/1.0 (https://lindenhaus-apps.github.io; build script)"
 MIN_SL = 18          # films known in at least this many Wikipedia languages
 MIN_SL_SERIES = 25
+# 🎨 animated series (and their kinds – anime television series – one subclass down) count from 12 languages: with 25 only 24
+# animated series were in the list and the Drawing Room's anime and cartoon series rows stayed nearly empty (22 Dec 2026)
+MIN_SL_SERIES_ANIMATED = 12
+SERIES_MIN = f"IF(?type = wd:Q581714, {MIN_SL_SERIES_ANIMATED}, {MIN_SL_SERIES})"
 
 # (wd:Q20650540 anime film since 22 Dec 2026: Spirited Away, My Neighbor Totoro, Your Name are anime films, not "films" – they
 # were missing from the list altogether, and the Drawing Room found five Ghibli films)
@@ -192,8 +196,11 @@ def studio_of(label):
 def genre_letters(label):
     return "".join(k for k, rx in GENRE_RES if rx.search(label))
 
+_PATH = "wdt:P31"
+
 def base(types, min_sl):
-    return f"VALUES ?type {{ {types} }} ?item wdt:P31 ?type ; wikibase:sitelinks ?sl . FILTER(?sl >= {min_sl})"
+    # (series: what they are or one kind below it – "anime television series" is a kind of "animated series")
+    return f"VALUES ?type {{ {types} }} ?item {_PATH} ?type ; wikibase:sitelinks ?sl . FILTER(?sl >= {min_sl})"
 
 def collect(types, min_sl, label):
     items = {}
@@ -475,7 +482,10 @@ def pack(items):
 
 def main():
     films = collect(FILM_TYPES, MIN_SL, "films")
-    series = collect(SERIES_TYPES, MIN_SL_SERIES, "series")
+    global _PATH
+    _PATH = "wdt:P31/wdt:P279?"
+    series = collect(SERIES_TYPES, SERIES_MIN, "series")
+    _PATH = "wdt:P31"
     doc = {"v": 1, "made": datetime.date.today().isoformat(), "source": "Wikidata (CC0)",
            "fields": ["qid", "year", "sitelinks", "imdb", "tmdb", "en", "de", "rt", "mc", "box_musd", "oscars", "flags", "series", "poster", "part", "parts", "universe", "minutes", "studio"],
            "films": pack(films), "series": pack(series)}
