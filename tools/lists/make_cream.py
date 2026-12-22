@@ -51,6 +51,8 @@ def val(b, k):
 # c comedy · d drama · r romance · t thriller/mystery · k crime · s science fiction · y fantasy
 # h horror · b action · v adventure · u documentary · w war/history · e western · q music
 # f family · a animation · o sport · x christmas · l reality/talk · g true story (biographical, true crime, docudrama)
+# 🎨 how it is animated (22 Dec 2026, the app's Animation page – Nathan: "studio ghibli content … some kind of animation box … anime
+# content"): j computer-animated (3D) · i hand-drawn (traditional, 2D) · z stop-motion (clay, puppets) · n anime
 GENRE_WORDS = [
     ("c", r"comed|sitcom|parody|satir|slapstick|mockumentary|sketch"),
     ("d", r"drama|melodrama|soap opera|tragedy"),
@@ -68,12 +70,48 @@ GENRE_WORDS = [
     ("q", r"musical|music|dance|concert"),
     ("f", r"family|children"),
     ("a", r"animat|anime|cartoon|stop-motion"),
+    ("j", r"computer[- ]animat|computer animation|\bcgi\b|\b3-?d animat"),
+    ("i", r"traditional(ly)?[- ]animat|traditional animation|hand-drawn|\bcel\b|\b2-?d animat"),
+    ("z", r"stop[- ]motion|claymation|clay animation|puppet anim|puppetoon"),
+    ("n", r"\banime\b"),
     ("o", r"\bsport"),
     ("x", r"christmas"),
     ("l", r"reality|talk show|game show|variety|talent show|cooking"),
     ("g", r"biograph|biopic|true crime|docudrama|based on (a )?true|based on real"),
 ]
 GENRE_RES = [(k, re.compile(w, re.I)) for k, w in GENRE_WORDS]
+
+# 🏛 animation studios by their English name (Wikidata P272) → the key the app knows (Cream.Entry.studio); the order decides
+# when a title names two (Disney's "Walt Disney Pictures" only where the house itself is not named)
+STUDIOS = [
+    ("ghibli", r"studio ghibli|topcraft"),
+    ("pixar", r"\bpixar"),
+    ("disney", r"walt disney animation|walt disney feature animation|walt disney productions|disneytoon"),
+    ("dreamworks", r"dreamworks animation|pacific data images"),
+    ("illumination", r"\billumination\b"),
+    ("aardman", r"\baardman"),
+    ("laika", r"\blaika\b"),
+    ("sony", r"sony pictures animation|sony pictures imageworks"),
+    ("bluesky", r"blue sky studios"),
+    ("cartoonsaloon", r"cartoon saloon"),
+    ("shinkai", r"comix ?wave"),
+    ("chizu", r"studio chizu"),
+    ("ponoc", r"studio ponoc"),
+    ("kyoani", r"kyoto animation"),
+    ("toei", r"toei animation"),
+    ("anime", r"\bmadhouse\b|production i\.?g|\bsunrise\b|studio 4°c|\bbones\b|\bmappa\b|ufotable|wit studio|tms entertainment|trigger|science saw"),
+    ("warner", r"warner bros\.? (feature )?animation|warner animation group"),
+    ("disney", r"walt disney pictures"),
+]
+STUDIO_ORDER = []
+for _k, _ in STUDIOS:
+    if _k not in STUDIO_ORDER: STUDIO_ORDER.append(_k)
+STUDIO_RES = [(k, re.compile(w, re.I)) for k, w in STUDIOS]
+
+def studio_of(label):
+    for k, rx in STUDIO_RES:
+        if rx.search(label): return k
+    return None
 
 def genre_letters(label):
     return "".join(k for k, rx in GENRE_RES if rx.search(label))
@@ -155,6 +193,35 @@ def collect(types, min_sl, label):
         letters = genre_letters(val(b, "gl") or "")
         if letters:
             items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + letters)))
+    # 🎨 how it is made, where Wikidata says it in what a title is (P31 "anime film", "computer-animated film", "stop-motion
+    # animated film") rather than in its genre – the animation letters only (j i z n, and a)
+    print(f"{label}: kinds of animation", flush=True)
+    for b in run(f"""SELECT ?item ?gl WHERE {{ {base(types, min_sl)}
+        ?item wdt:P31 ?g . ?g rdfs:label ?gl . FILTER(LANG(?gl) IN ("en", "mul")) }}"""):
+        q = qid(b)
+        if q not in items: continue
+        letters = "".join(k for k in genre_letters(val(b, "gl") or "") if k in "ajizn")
+        if letters:
+            items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + letters)))
+    # (animation made in Japan is anime – P495 country of origin Japan)
+    for b in run(f"""SELECT DISTINCT ?item WHERE {{ {base(types, min_sl)} ?item wdt:P495 wd:Q17 . }}"""):
+        q = qid(b)
+        if q in items and "a" in items[q].get("fl", ""):
+            items[q]["fl"] = "".join(sorted(set(items[q]["fl"] + "n")))
+    # 🏛 the animation studio (P272 production company) – the houses people look for by name: Studio Ghibli, Disney, Pixar …
+    # (one short key; a title made by two of them keeps the first in STUDIOS' order)
+    print(f"{label}: animation studios", flush=True)
+    for b in run(f"""SELECT ?item ?sl WHERE {{ {base(types, min_sl)}
+        ?item wdt:P272 ?s . ?s rdfs:label ?sl . FILTER(LANG(?sl) = "en") }}"""):
+        q = qid(b)
+        if q not in items: continue
+        key = studio_of(val(b, "sl") or "")
+        if key and (not items[q].get("studio") or STUDIO_ORDER.index(key) < STUDIO_ORDER.index(items[q]["studio"])):
+            items[q]["studio"] = key
+    for k in sorted({d.get("studio") for d in items.values() if d.get("studio")}):
+        print(f"  {k}: {sum(1 for d in items.values() if d.get('studio') == k)}", flush=True)
+    for k, what in (("j", "3D"), ("i", "hand-drawn"), ("z", "stop-motion"), ("n", "anime")):
+        print(f"  {what}: {sum(1 for d in items.values() if k in d.get('fl', ''))}", flush=True)
     # 🗞 a true story (letter g, the "True tails" row): a drama whose main subject (P921) or source (P144) is a real person –
     # Narcos (Pablo Escobar), Griselda, The Serpent; documentaries keep their own letter u and stay out of that row
     print(f"{label}: true stories", flush=True)
@@ -318,14 +385,14 @@ def pack(items):
                     int(d["tmdb"]) if d.get("tmdb", "") and str(d.get("tmdb")).isdigit() else None,
                     d.get("en"), d.get("de") if d.get("de") != d.get("en") else None,
                     d.get("rt"), d.get("mc"), d.get("box"), d.get("osc"), d.get("fl"), d.get("ser"), d.get("poster"),
-                    d.get("part"), d.get("parts"), d.get("uni"), d.get("min")])
+                    d.get("part"), d.get("parts"), d.get("uni"), d.get("min"), d.get("studio")])
     return out
 
 def main():
     films = collect(FILM_TYPES, MIN_SL, "films")
     series = collect(SERIES_TYPES, MIN_SL_SERIES, "series")
     doc = {"v": 1, "made": datetime.date.today().isoformat(), "source": "Wikidata (CC0)",
-           "fields": ["qid", "year", "sitelinks", "imdb", "tmdb", "en", "de", "rt", "mc", "box_musd", "oscars", "flags", "series", "poster", "part", "parts", "universe", "minutes"],
+           "fields": ["qid", "year", "sitelinks", "imdb", "tmdb", "en", "de", "rt", "mc", "box_musd", "oscars", "flags", "series", "poster", "part", "parts", "universe", "minutes", "studio"],
            "films": pack(films), "series": pack(series)}
     for k in ("films", "series"):
         rows = doc[k]
