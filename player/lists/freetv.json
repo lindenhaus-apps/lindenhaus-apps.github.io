@@ -570,8 +570,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "ok": "2026-12-22",
-   "failed": "2026-12-22"
+   "ok": "2026-12-22"
   },
   {
    "id": "at.rtv",
@@ -601,8 +600,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "ok": "2026-12-22",
-   "failed": "2026-12-22"
+   "ok": "2026-12-22"
   },
   {
    "id": "de.kika",

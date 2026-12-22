@@ -488,7 +488,9 @@ def main():
     # a step that used to bring thousands and brought (almost) nothing: Wikidata failed – the old list stays, and the run is
     # red, so it is seen (the sagas were empty for weeks without anybody noticing)
     films = doc["films"]
-    for i, what, least in ((5, "English titles", 2000), (7, "critics' scores", 3000), (12, "sagas", 400), (11, "genres", 3000)):
+    # (German titles too: on 22 Dec 2026 the German labels' question failed and a list with 4 % German titles went out – a German
+    # provider's "Die Eiskönigin" then matched nothing in the list)
+    for i, what, least in ((5, "English titles", 2000), (6, "German titles", 4000), (7, "critics' scores", 3000), (12, "sagas", 400), (11, "genres", 3000)):
         n = sum(1 for r in films if r[i] is not None)
         if n < least:
             print(f"only {n} films with {what} (at least {least} expected) – keeping the old list"); sys.exit(1)
