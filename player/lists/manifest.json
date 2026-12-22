@@ -1,13 +1,13 @@
 {
- "built": "2026-12-22T13:43:50Z",
+ "built": "2026-12-22T15:47:44Z",
  "files": {
   "catnip.json": {
    "bytes": 249,
    "sha256": "3f9248bdda402e7cd6f34fde1f2b4294eccec7fdb4250cb65ded204b32ecf2ae"
   },
   "classics.json": {
-   "bytes": 90478,
-   "sha256": "27abecd5acd13f8fc3a5f5c8a298c2b2d3eeec63dba869bfd1803e567461d32d"
+   "bytes": 90465,
+   "sha256": "737fbe41618296cca805a3c9816809c19776750f18521d9e15637972b1dec592"
   },
   "cream.bin": {
    "bytes": 518432,
