@@ -103,8 +103,81 @@ STUDIOS = [
     ("warner", r"warner bros\.? (feature )?animation|warner animation group"),
     ("disney", r"walt disney pictures"),
 ]
+# the same houses as Wikipedia names them in its categories ("Pixar animated films", "Films directed by Makoto Shinkai")
+STUDIO_CATS = [
+    ("ghibli", r"^studio ghibli (animated )?films"),
+    ("pixar", r"^pixar (animated )?films"),
+    ("disney", r"^walt disney animation studios|^disney animated features canon|^walt disney productions animated"),
+    ("dreamworks", r"^dreamworks animation (animated )?films"),
+    ("illumination", r"^illumination \(company\) (animated )?films"),
+    ("aardman", r"^aardman animations"),
+    ("laika", r"^laika \(company\)"),
+    ("sony", r"^sony pictures animation"),
+    ("bluesky", r"^blue sky studios"),
+    ("cartoonsaloon", r"^cartoon saloon"),
+    ("shinkai", r"^films directed by makoto shinkai"),
+    ("chizu", r"^films directed by mamoru hosoda|^studio chizu"),
+    ("ponoc", r"^studio ponoc"),
+    ("kyoani", r"^kyoto animation"),
+    ("toei", r"^toei animation (animated )?films"),
+    ("warner", r"^warner bros\.? animation|^warner animation group"),
+]
+STUDIO_CAT_RES = [(k, re.compile(w, re.I)) for k, w in STUDIO_CATS]
+# how it is made, by the categories' words
+KIND_CATS = [
+    ("j", r"computer-animated|computer animated"),
+    ("i", r"traditionally animated|hand-drawn|rotoscop"),
+    ("z", r"stop-motion|stop motion|clay animation|claymation|puppet films"),
+    ("n", r"\banime\b|japanese animated"),
+]
+KIND_CAT_RES = [(k, re.compile(w, re.I)) for k, w in KIND_CATS]
+
+def animation_of(cats):
+    """The animation letters (a with each kind) and the studio a title's English categories name."""
+    letters, studio = "", None
+    for c in cats:
+        for k, rx in KIND_CAT_RES:
+            if rx.search(c) and k not in letters: letters += k
+        for k, rx in STUDIO_CAT_RES:
+            if rx.search(c) and (studio is None or STUDIO_ORDER.index(k) < STUDIO_ORDER.index(studio)): studio = k
+    if letters: letters += "a"
+    return letters, studio
+
+WIKI = "https://en.wikipedia.org/w/api.php"
+
+def wiki_categories(titles, tries=4):
+    """Fifty articles' visible categories (names without "Category:"), following Wikipedia's continuation."""
+    out = {}
+    params = {"action": "query", "prop": "categories", "titles": "|".join(titles), "cllimit": "max", "clshow": "!hidden",
+              "format": "json", "formatversion": "2", "redirects": "1"}
+    cont = {}
+    while True:
+        data = None
+        for i in range(tries):
+            try:
+                req = urllib.request.Request(WIKI + "?" + urllib.parse.urlencode({**params, **cont}), headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=60) as r: data = json.load(r)
+                break
+            except Exception as e:
+                print("  wikipedia failed (%s), retry %d" % (e, i + 1), flush=True)
+                time.sleep(10 * (i + 1))
+        if data is None: return out
+        q = data.get("query", {})
+        # (a redirected or normalised name: back to the name Wikidata gave)
+        back = {}
+        for m in q.get("normalized", []) + q.get("redirects", []): back[m["to"]] = back.get(m["from"], m["from"])
+        for page in q.get("pages", []):
+            name = back.get(page.get("title"), page.get("title"))
+            for c in page.get("categories", []) or []:
+                out.setdefault(name, []).append(c["title"].split(":", 1)[-1])
+        if "continue" not in data: return out
+        cont = data["continue"]
+        time.sleep(0.3)
+
 STUDIO_ORDER = []
 for _k, _ in STUDIOS:
+    if _k not in STUDIO_ORDER: STUDIO_ORDER.append(_k)
+for _k, _ in STUDIO_CATS:
     if _k not in STUDIO_ORDER: STUDIO_ORDER.append(_k)
 STUDIO_RES = [(k, re.compile(w, re.I)) for k, w in STUDIOS]
 
@@ -195,32 +268,41 @@ def collect(types, min_sl, label):
             items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + letters)))
     # 🎨 how it is made, where Wikidata says it in what a title is (P31 "anime film", "computer-animated film", "stop-motion
     # animated film") rather than in its genre – the animation letters only (j i z n, and a)
-    print(f"{label}: kinds of animation", flush=True)
-    for b in run(f"""SELECT ?item ?gl WHERE {{ {base(types, min_sl)}
-        ?item wdt:P31 ?g . ?g rdfs:label ?gl . FILTER(LANG(?gl) IN ("en", "mul")) }}"""):
-        q = qid(b)
-        if q not in items: continue
-        letters = "".join(k for k in genre_letters(val(b, "gl") or "") if k in "ajizn")
-        if letters:
-            items[q]["fl"] = "".join(sorted(set(items[q].get("fl", "") + letters)))
-    # (animation made in Japan is anime – P495 country of origin Japan)
+    # (animation made in Japan is anime – P495 country of origin Japan; a light question)
+    japan = set()
     for b in run(f"""SELECT DISTINCT ?item WHERE {{ {base(types, min_sl)} ?item wdt:P495 wd:Q17 . }}"""):
         q = qid(b)
-        if q in items and "a" in items[q].get("fl", ""):
-            items[q]["fl"] = "".join(sorted(set(items[q]["fl"] + "n")))
-    # 🏛 the animation studio (P272 production company) – the houses people look for by name: Studio Ghibli, Disney, Pixar …
-    # (one short key; a title made by two of them keeps the first in STUDIOS' order)
-    print(f"{label}: animation studios", flush=True)
-    for b in run(f"""SELECT ?item ?sl WHERE {{ {base(types, min_sl)}
-        ?item wdt:P272 ?s . ?s rdfs:label ?sl . FILTER(LANG(?sl) = "en") }}"""):
-        q = qid(b)
-        if q not in items: continue
-        key = studio_of(val(b, "sl") or "")
-        if key and (not items[q].get("studio") or STUDIO_ORDER.index(key) < STUDIO_ORDER.index(items[q]["studio"])):
-            items[q]["studio"] = key
-    for k in sorted({d.get("studio") for d in items.values() if d.get("studio")}):
-        print(f"  {k}: {sum(1 for d in items.values() if d.get('studio') == k)}", flush=True)
-    for k, what in (("j", "3D"), ("i", "hand-drawn"), ("z", "stop-motion"), ("n", "anime")):
+        if q in items:
+            japan.add(q)
+            if "a" in items[q].get("fl", ""): items[q]["fl"] = "".join(sorted(set(items[q]["fl"] + "n")))
+    # 🎨 how it is animated and the house that made it, from the English Wikipedia's categories ("2010s American computer-animated
+    # films", "Traditionally animated films", "Stop-motion animated films", "Studio Ghibli animated films", "Pixar animated films" …):
+    # Wikidata says it for few titles and its label questions over the whole list time out (22 Dec 2026: 3D found for one film, the
+    # studio question 500). Asked only for the animated, family and Japanese titles: their articles' names in chunks from Wikidata,
+    # then their categories, fifty articles a question.
+    print(f"{label}: animation from Wikipedia's categories", flush=True)
+    cand = [q for q, d in items.items() if any(c in d.get("fl", "") for c in "af") or q in japan]
+    titles = {}
+    for i in range(0, len(cand), 250):
+        chunk = " ".join(f"wd:Q{q}" for q in cand[i:i + 250])
+        for b in run(f"""SELECT ?item ?t WHERE {{ VALUES ?item {{ {chunk} }}
+            ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t . }}"""):
+            q = qid(b)
+            if q in items and val(b, "t"): titles[val(b, "t")] = q
+    print(f"  {len(cand)} titles asked, {len(titles)} English articles", flush=True)
+    names = list(titles)
+    for i in range(0, len(names), 50):
+        for art, cats in wiki_categories(names[i:i + 50]).items():
+            q = titles.get(art)
+            if q is None: continue
+            d = items[q]
+            letters, studio = animation_of(cats)
+            if letters: d["fl"] = "".join(sorted(set(d.get("fl", "") + letters)))
+            if studio and (not d.get("studio") or STUDIO_ORDER.index(studio) < STUDIO_ORDER.index(d["studio"])): d["studio"] = studio
+    for k in STUDIO_ORDER:
+        n = sum(1 for d in items.values() if d.get("studio") == k)
+        if n: print(f"  {k}: {n}", flush=True)
+    for k, what in (("a", "animated"), ("j", "3D"), ("i", "hand-drawn"), ("z", "stop-motion"), ("n", "anime")):
         print(f"  {what}: {sum(1 for d in items.values() if k in d.get('fl', ''))}", flush=True)
     # 🗞 a true story (letter g, the "True tails" row): a drama whose main subject (P921) or source (P144) is a real person –
     # Narcos (Pablo Escobar), Griselda, The Serpent; documentaries keep their own letter u and stay out of that row
