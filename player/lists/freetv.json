@@ -18,8 +18,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.zdf",
@@ -36,7 +36,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.3sat",
@@ -53,7 +53,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ardalpha",
@@ -70,8 +70,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.arte",
@@ -88,7 +88,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.one",
@@ -105,7 +105,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.phoenix",
@@ -122,7 +122,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.tagesschau24",
@@ -139,8 +139,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.zdfinfo",
@@ -157,7 +157,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.zdfneo",
@@ -174,7 +174,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ndrinternational",
@@ -191,8 +191,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "at.orfiii",
@@ -209,8 +209,8 @@
    "geo": "AT",
    "source": "Free-TV/IPTV (austria)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "at.servustv",
@@ -226,7 +226,7 @@
    "geo": "AT",
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "at.oe24",
@@ -242,8 +242,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.welt",
@@ -274,8 +274,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.brsd",
@@ -292,8 +292,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.hr",
@@ -310,8 +310,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.mdrsachsen",
@@ -328,7 +328,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.mdrsachsenanhalt",
@@ -345,7 +345,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.mdrthringen",
@@ -362,7 +362,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ndrhamburg",
@@ -379,8 +379,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ndrmecklenburgvorpommern",
@@ -397,8 +397,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ndrniedersachsen",
@@ -415,8 +415,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.ndrschleswigholstein",
@@ -433,8 +433,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.radiobremen",
@@ -451,7 +451,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.rbbberlin",
@@ -468,7 +468,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.rbbbrandenburg",
@@ -485,7 +485,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.sr",
@@ -502,8 +502,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.swrbadenwrttemberg",
@@ -520,7 +520,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.swrrheinlandpfalz",
@@ -537,7 +537,7 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.wdr",
@@ -554,8 +554,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "at.w24",
@@ -570,7 +570,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-28",
+   "failed": "2026-12-29"
   },
   {
    "id": "at.rtv",
@@ -585,7 +586,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "at.r9",
@@ -600,7 +601,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (austria)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-28",
+   "failed": "2026-12-29"
   },
   {
    "id": "de.kika",
@@ -617,9 +619,8 @@
    "geo": "DE",
    "source": "Free-TV/IPTV (germany)",
    "confidence": "high",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-27",
-   "liveFailed": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "de.deluxemusic",
@@ -634,7 +635,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (germany)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "de.deluxemusicdancebykontor",
@@ -649,7 +650,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (germany)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "de.deluxemusicrap",
@@ -664,7 +665,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (germany)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "uk.bbcone",
@@ -681,7 +682,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.bbctwo",
@@ -698,7 +699,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.stv",
@@ -714,7 +715,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.s4c",
@@ -730,7 +731,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.bbcalba",
@@ -747,7 +748,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.bbcfour",
@@ -764,7 +765,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.bbcscotland",
@@ -781,7 +782,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.bbcthree",
@@ -798,7 +799,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "int.bbcnews",
@@ -815,8 +816,8 @@
    "geo": null,
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "ok": "2026-12-28",
-   "liveOk": "2026-12-28"
+   "ok": "2026-12-29",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "int.dw",
@@ -831,7 +832,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "high",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "int.aljazeera",
@@ -846,7 +847,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "high",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "uk.bbcparliament",
@@ -863,7 +864,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.skynews",
@@ -892,7 +893,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "uk.bloombergtveurope",
@@ -907,7 +908,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "uk.skynewsweather",
@@ -922,7 +923,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.bloombergtvus",
@@ -937,7 +938,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.newsmaxtv",
@@ -952,7 +953,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.scrippsnews",
@@ -967,7 +968,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.foxweather",
@@ -982,7 +983,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "ie.housesoftheoireachtaschannel",
@@ -1011,7 +1012,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "ca.globalnews",
@@ -1026,7 +1027,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (news_en)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "int.nhkworldjapan",
@@ -1055,7 +1056,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "uk.cbbc",
@@ -1072,7 +1073,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.cbeebies",
@@ -1089,7 +1090,7 @@
    "geo": "UK",
    "source": "Free-TV/IPTV (uk)",
    "confidence": "medium",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uk.blaze",
@@ -1118,7 +1119,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.heartland",
@@ -1133,7 +1134,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.revn",
@@ -1148,7 +1149,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "us.courttv",
@@ -1163,7 +1164,7 @@
    "geo": null,
    "source": "Free-TV/IPTV (usa)",
    "confidence": "medium",
-   "ok": "2026-12-28"
+   "ok": "2026-12-29"
   },
   {
    "id": "fr.france2",
@@ -1179,7 +1180,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.france3",
@@ -1195,7 +1196,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.france4",
@@ -1211,7 +1212,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.france5",
@@ -1227,7 +1228,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.franceinfo",
@@ -1243,7 +1244,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.arte",
@@ -1259,7 +1260,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.lcp",
@@ -1275,7 +1276,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fr.publicsenat",
@@ -1291,7 +1292,7 @@
    "geo": "FR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.vrt1",
@@ -1307,7 +1308,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.vrtcanvas",
@@ -1323,7 +1324,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.ketnet",
@@ -1339,7 +1340,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.laune",
@@ -1355,7 +1356,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.tipik",
@@ -1371,7 +1372,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "be.latrois",
@@ -1387,7 +1388,7 @@
    "geo": "BE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nl.npo1",
@@ -1403,7 +1404,7 @@
    "geo": "NL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nl.npo2",
@@ -1419,7 +1420,7 @@
    "geo": "NL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nl.npo3",
@@ -1435,7 +1436,7 @@
    "geo": "NL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nl.npozapp",
@@ -1451,7 +1452,7 @@
    "geo": "NL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.srf1",
@@ -1467,7 +1468,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.srfzwei",
@@ -1483,7 +1484,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.srfinfo",
@@ -1499,7 +1500,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.rts1",
@@ -1515,7 +1516,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.rts2",
@@ -1531,7 +1532,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.rsila1",
@@ -1547,7 +1548,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ch.rsila2",
@@ -1563,7 +1564,7 @@
    "geo": "CH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.rai1",
@@ -1579,7 +1580,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.rai2",
@@ -1595,7 +1596,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.rai3",
@@ -1611,7 +1612,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.rainews24",
@@ -1627,7 +1628,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.raistoria",
@@ -1643,7 +1644,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.raiyoyo",
@@ -1659,7 +1660,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "it.raigulp",
@@ -1675,7 +1676,7 @@
    "geo": "IT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "es.la1",
@@ -1691,7 +1692,7 @@
    "geo": "ES",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "es.la2",
@@ -1707,7 +1708,7 @@
    "geo": "ES",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "es.24h",
@@ -1723,7 +1724,7 @@
    "geo": "ES",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "es.clan",
@@ -1739,7 +1740,7 @@
    "geo": "ES",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "es.teledeporte",
@@ -1755,7 +1756,7 @@
    "geo": "ES",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pt.rtp1",
@@ -1771,7 +1772,7 @@
    "geo": "PT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pt.rtp2",
@@ -1787,7 +1788,7 @@
    "geo": "PT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pt.rtp3",
@@ -1803,7 +1804,7 @@
    "geo": "PT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pt.rtpmemoria",
@@ -1819,7 +1820,7 @@
    "geo": "PT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ie.rteone",
@@ -1835,7 +1836,7 @@
    "geo": "IE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ie.rte2",
@@ -1851,7 +1852,7 @@
    "geo": "IE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ie.rtejr",
@@ -1867,7 +1868,7 @@
    "geo": "IE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ie.tg4",
@@ -1883,7 +1884,7 @@
    "geo": "IE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "dk.dr1",
@@ -1899,7 +1900,7 @@
    "geo": "DK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "dk.dr2",
@@ -1915,7 +1916,7 @@
    "geo": "DK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "dk.drramasjang",
@@ -1931,7 +1932,7 @@
    "geo": "DK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "se.svt1",
@@ -1947,7 +1948,7 @@
    "geo": "SE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "se.svt2",
@@ -1963,7 +1964,7 @@
    "geo": "SE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "se.svt24",
@@ -1979,7 +1980,7 @@
    "geo": "SE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "se.svtbarn",
@@ -1995,7 +1996,7 @@
    "geo": "SE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "no.nrk1",
@@ -2011,7 +2012,7 @@
    "geo": "NO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "no.nrk2",
@@ -2027,7 +2028,7 @@
    "geo": "NO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "no.nrk3",
@@ -2043,7 +2044,7 @@
    "geo": "NO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "no.nrksuper",
@@ -2059,7 +2060,7 @@
    "geo": "NO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fi.yletv1",
@@ -2075,7 +2076,7 @@
    "geo": "FI",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fi.yletv2",
@@ -2091,7 +2092,7 @@
    "geo": "FI",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fi.yleteemafem",
@@ -2107,7 +2108,7 @@
    "geo": "FI",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "is.ruv",
@@ -2123,7 +2124,7 @@
    "geo": "IS",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "is.ruv2",
@@ -2139,7 +2140,7 @@
    "geo": "IS",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "fo.kvf",
@@ -2155,7 +2156,7 @@
    "geo": "FO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "gl.knrtv",
@@ -2188,7 +2189,7 @@
    "geo": "PL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pl.tvp2",
@@ -2204,7 +2205,7 @@
    "geo": "PL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pl.tvpinfo",
@@ -2220,7 +2221,7 @@
    "geo": "PL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pl.tvpabc",
@@ -2236,7 +2237,7 @@
    "geo": "PL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cz.ct1",
@@ -2252,7 +2253,7 @@
    "geo": "CZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cz.ct2",
@@ -2268,7 +2269,7 @@
    "geo": "CZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cz.ct24",
@@ -2284,7 +2285,7 @@
    "geo": "CZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cz.ctd",
@@ -2300,7 +2301,7 @@
    "geo": "CZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sk.jednotka",
@@ -2316,7 +2317,7 @@
    "geo": "SK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sk.dvojka",
@@ -2332,7 +2333,7 @@
    "geo": "SK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sk.24",
@@ -2348,7 +2349,7 @@
    "geo": "SK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hu.m1",
@@ -2364,7 +2365,7 @@
    "geo": "HU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hu.m2",
@@ -2380,7 +2381,7 @@
    "geo": "HU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hu.duna",
@@ -2396,7 +2397,7 @@
    "geo": "HU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "si.tvslo1",
@@ -2412,7 +2413,7 @@
    "geo": "SI",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "si.tvslo2",
@@ -2428,7 +2429,7 @@
    "geo": "SI",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hr.hrt1",
@@ -2444,7 +2445,7 @@
    "geo": "HR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hr.hrt2",
@@ -2460,7 +2461,7 @@
    "geo": "HR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "rs.rts1",
@@ -2476,7 +2477,7 @@
    "geo": "RS",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "rs.rts2",
@@ -2492,7 +2493,7 @@
    "geo": "RS",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ba.bht1",
@@ -2508,7 +2509,7 @@
    "geo": "BA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "me.tvcg1",
@@ -2524,7 +2525,7 @@
    "geo": "ME",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mk.mrt1",
@@ -2555,7 +2556,7 @@
    "geo": "AL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "xk.rtk1",
@@ -2586,7 +2587,7 @@
    "geo": "GR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "gr.ert2",
@@ -2602,7 +2603,7 @@
    "geo": "GR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "gr.ert3",
@@ -2618,7 +2619,7 @@
    "geo": "GR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "gr.ertnews",
@@ -2634,7 +2635,7 @@
    "geo": "GR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cy.rik1",
@@ -2682,7 +2683,7 @@
    "geo": "MT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mt.tvmnews",
@@ -2698,7 +2699,7 @@
    "geo": "MT",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ro.tvr1",
@@ -2714,7 +2715,7 @@
    "geo": "RO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ro.tvr2",
@@ -2730,7 +2731,7 @@
    "geo": "RO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ro.tvr3",
@@ -2746,7 +2747,7 @@
    "geo": "RO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ro.tvrinfo",
@@ -2762,7 +2763,7 @@
    "geo": "RO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "md.moldova1",
@@ -2794,7 +2795,8 @@
    "geo": "BG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-28",
+   "liveFailed": "2026-12-29"
   },
   {
    "id": "bg.bnt2",
@@ -2810,7 +2812,8 @@
    "geo": "BG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-28",
+   "liveFailed": "2026-12-29"
   },
   {
    "id": "bg.bnt3",
@@ -2826,7 +2829,8 @@
    "geo": "BG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-28",
+   "liveFailed": "2026-12-29"
   },
   {
    "id": "ee.etv",
@@ -2842,7 +2846,7 @@
    "geo": "EE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ee.etv2",
@@ -2858,7 +2862,7 @@
    "geo": "EE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "lv.ltv1",
@@ -2983,7 +2987,7 @@
    "geo": "AM",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "az.ictimaitv",
@@ -2999,7 +3003,7 @@
    "geo": "AZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tr.trt1",
@@ -3015,7 +3019,7 @@
    "geo": "TR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tr.trthaber",
@@ -3031,7 +3035,7 @@
    "geo": "TR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tr.trtbelgesel",
@@ -3047,7 +3051,7 @@
    "geo": "TR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tr.trtcocuk",
@@ -3063,7 +3067,7 @@
    "geo": "TR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "il.kan11",
@@ -3111,7 +3115,7 @@
    "geo": "AD",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sm.sanmarinortv",
@@ -3143,7 +3147,7 @@
    "geo": "US",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "us.pbskids",
@@ -3159,7 +3163,7 @@
    "geo": "US",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.cbc",
@@ -3175,7 +3179,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.cbcnewsnetwork",
@@ -3191,7 +3195,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.icitele",
@@ -3207,7 +3211,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.icirdi",
@@ -3223,7 +3227,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.telequebec",
@@ -3239,7 +3243,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ca.tvo",
@@ -3255,7 +3259,7 @@
    "geo": "CA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mx.canalonce",
@@ -3271,7 +3275,7 @@
    "geo": "MX",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mx.canal22",
@@ -3304,7 +3308,7 @@
    "geo": "BR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "br.tvcultura",
@@ -3320,7 +3324,7 @@
    "geo": "BR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ar.tvpublica",
@@ -3336,7 +3340,7 @@
    "geo": "AR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cl.tvn",
@@ -3352,7 +3356,7 @@
    "geo": "CL",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "co.senalcolombia",
@@ -3368,7 +3372,7 @@
    "geo": "CO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "co.canalinstitucional",
@@ -3384,7 +3388,7 @@
    "geo": "CO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "pe.tvperu",
@@ -3399,7 +3403,8 @@
    "epgId": null,
    "geo": "PE",
    "source": "Lindenhaus (public broadcasters of the world)",
-   "confidence": "high"
+   "confidence": "high",
+   "liveOk": "2026-12-29"
   },
   {
    "id": "py.paraguaytv",
@@ -3415,7 +3420,7 @@
    "geo": "PY",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "uy.tnu",
@@ -3448,7 +3453,7 @@
    "geo": "CR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "jp.nhkgeneral",
@@ -3464,7 +3469,7 @@
    "geo": "JP",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "jp.nhke",
@@ -3480,7 +3485,7 @@
    "geo": "JP",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kr.kbs1tv",
@@ -3496,7 +3501,7 @@
    "geo": "KR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kr.kbs2tv",
@@ -3512,7 +3517,7 @@
    "geo": "KR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kr.ebs1",
@@ -3528,7 +3533,7 @@
    "geo": "KR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kr.ebskids",
@@ -3544,7 +3549,7 @@
    "geo": "KR",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tw.pts",
@@ -3560,7 +3565,7 @@
    "geo": "TW",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hk.rthk31",
@@ -3576,7 +3581,7 @@
    "geo": "HK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "hk.rthk32",
@@ -3592,7 +3597,7 @@
    "geo": "HK",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cn.cctv1",
@@ -3608,7 +3613,7 @@
    "geo": "CN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cn.cctv13",
@@ -3624,7 +3629,7 @@
    "geo": "CN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "cn.cctv14",
@@ -3640,7 +3645,7 @@
    "geo": "CN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mo.tdmoumun",
@@ -3656,7 +3661,7 @@
    "geo": "MO",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "mn.mnb",
@@ -3672,7 +3677,7 @@
    "geo": "MN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kz.qazaqstan",
@@ -3688,7 +3693,7 @@
    "geo": "KZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "kz.balapan",
@@ -3704,7 +3709,7 @@
    "geo": "KZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "in.ddnational",
@@ -3720,7 +3725,7 @@
    "geo": "IN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "in.ddnews",
@@ -3736,7 +3741,7 @@
    "geo": "IN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "id.tvri",
@@ -3752,7 +3757,7 @@
    "geo": "ID",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "th.thaipbs",
@@ -3768,7 +3773,7 @@
    "geo": "TH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "vn.vtv1",
@@ -3784,7 +3789,7 @@
    "geo": "VN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ph.ptv",
@@ -3800,8 +3805,7 @@
    "geo": "PH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-26",
-   "liveFailed": "2026-12-27"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "my.tv1",
@@ -3817,7 +3821,7 @@
    "geo": "MY",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "my.tv2",
@@ -3833,7 +3837,7 @@
    "geo": "MY",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sg.channel5",
@@ -3849,7 +3853,7 @@
    "geo": "SG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sg.cna",
@@ -3865,7 +3869,7 @@
    "geo": "SG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "au.abctv",
@@ -3881,7 +3885,7 @@
    "geo": "AU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "au.abckids",
@@ -3897,7 +3901,7 @@
    "geo": "AU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "au.abcnews",
@@ -3913,7 +3917,7 @@
    "geo": "AU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "au.sbs",
@@ -3929,7 +3933,7 @@
    "geo": "AU",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nz.tvnz1",
@@ -3945,7 +3949,7 @@
    "geo": "NZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nz.tvnz2",
@@ -3961,7 +3965,7 @@
    "geo": "NZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "nz.whakaatamaori",
@@ -3977,7 +3981,7 @@
    "geo": "NZ",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "za.sabc1",
@@ -3993,7 +3997,7 @@
    "geo": "ZA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "za.sabc2",
@@ -4009,7 +4013,7 @@
    "geo": "ZA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "za.sabc3",
@@ -4025,7 +4029,7 @@
    "geo": "ZA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ke.kbcchannel1",
@@ -4041,7 +4045,7 @@
    "geo": "KE",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ng.nta",
@@ -4057,7 +4061,7 @@
    "geo": "NG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "gh.gtv",
@@ -4073,7 +4077,7 @@
    "geo": "GH",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "et.ebc",
@@ -4089,7 +4093,7 @@
    "geo": "ET",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "eg.almasriya",
@@ -4105,7 +4109,7 @@
    "geo": "EG",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "ma.alaoula",
@@ -4121,7 +4125,7 @@
    "geo": "MA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "tn.elwatania1",
@@ -4137,7 +4141,7 @@
    "geo": "TN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "sn.rts1",
@@ -4153,7 +4157,7 @@
    "geo": "SN",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   },
   {
    "id": "qa.qatartv",
@@ -4169,8 +4173,8 @@
    "geo": "QA",
    "source": "Lindenhaus (public broadcasters of the world)",
    "confidence": "high",
-   "liveOk": "2026-12-28"
+   "liveOk": "2026-12-29"
   }
  ],
- "checked": "2026-12-28"
+ "checked": "2026-12-29"
 }
